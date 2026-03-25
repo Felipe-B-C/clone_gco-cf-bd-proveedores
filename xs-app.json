@@ -1,0 +1,53 @@
+{
+  "welcomeFile": "/index.html",
+  "authenticationMethod": "route",
+  "routes": [
+    {
+      "source": "^/GESTOR_DOCUMENTAL/(.*)$",
+      "target": "/GESTOR_DOCUMENTAL/$1",
+      "destination": "HANA",
+      "authenticationType": "xsuaa",
+      "csrfProtection": false
+    },
+     {
+      "source": "^/v2/(.*)$",
+      "target": "/v2/$1",
+      "destination": "BIBLIOTECA_DIGITAL-ODATA",  
+      "authenticationType": "xsuaa",
+      "csrfProtection": false
+    },
+
+   {
+      "source": "^/servicesTD/(.*)$", 
+      "target": "/$1",
+      "destination": "BIBLIOTECA_DIGITAL",
+      "authenticationType": "none",
+      "csrfProtection": false
+    },
+       {
+      "source": "^/roles/(.*)$", 
+      "target": "/$1",
+      "destination": "BIBLIOTECA_DIGITAL-ROLES",
+      "authenticationType": "none",
+      "csrfProtection": false
+    },
+    {
+      "source": "^/resources/(.*)$",
+      "target": "/resources/$1",
+      "authenticationType": "none",
+      "destination": "ui5"
+    },
+    {
+      "source": "^/test-resources/(.*)$",
+      "target": "/test-resources/$1",
+      "authenticationType": "none",
+      "destination": "ui5"
+    },
+    {
+      "source": "^(.*)$",
+      "target": "$1",
+      "service": "html5-apps-repo-rt",
+      "authenticationType": "xsuaa"
+    }
+  ]
+}

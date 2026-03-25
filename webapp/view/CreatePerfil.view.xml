@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+    xmlns:tnt="sap.tnt"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:l="sap.ui.layout" controllerName="com.gasco.bd.rolperfil.app.controller.CreatePerfil" height="100%">
+    <f:DynamicPage headerExpanded="true" toggleHeaderOnTitleClick="true" showFooter="true">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Creación Perfil" />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <MessageStrip text="Para crear un registro de perfil complete los siguientes campos:" showIcon="true" showCloseButton="false"/>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <VBox class="sapUiSmallMargin">
+                <l:Grid hSpacing="1" vSpacing="0.5" width="100%">
+                    <VBox>
+                        <Label text="Nombre Perfil" required="true"/>
+                        <Input id="ipNombrePerfilCrear" width="100%" liveChange="liveChange" maxLength="100"/>
+                        <layoutData>
+                            <l:GridData span="XL6 L6 M6 S12"/>
+                        </layoutData>
+                    </VBox>
+                    <VBox>
+                        <Label text="Descripción" required="true"/>
+                        <Input id="ipDescripcionPerCrear" width="100%" liveChange="liveChange" maxLength="255"/>
+                        <layoutData>
+                            <l:GridData span="XL6 L6 M6 S12"/>
+                        </layoutData>
+                    </VBox>
+                    <Panel expandable="true" expanded="true" stickyHeader="true" headerText="Configuración nodos portales:">
+                        <content>
+                            <Table id="idNPTable" sticky="ColumnHeaders,HeaderToolbar" items="{path: 'oModelNP>/'}" mode="MultiSelect" updateFinished="updateFinishedNP" growing="true" growingThreshold="20" noDataText="No hay detalles para mostrar.">
+                                <headerToolbar>
+                                    <Toolbar>
+                                        <Title id="titleNP" text="Registros (0)" level="H2" />
+                                        <ToolbarSpacer />
+                                        <Button class="sapUiSizeCompact" tooltip="Ingresar Nodo Portal" icon="sap-icon://add" type="Emphasized" press="onAddNodoPortal" />
+                                        <Button class="sapUiSizeCompact" tooltip="Eliminar" icon="sap-icon://delete" type="Emphasized" press="onDeleteNodoPortal" />
+                                    </Toolbar>
+                                </headerToolbar>
+                                <columns>
+                                    <Column minScreenWidth="Tablet" demandPopin="true">
+                                        <Text text="Ruta" />
+                                    </Column>
+                                    <Column minScreenWidth="Tablet" demandPopin="true">
+                                        <Text text="Nodo" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem vAlign="Middle">
+                                        <cells>
+                                            <ObjectIdentifier text="{oModelNP>RUTA}"/>
+                                            <ObjectIdentifier text="{oModelNP>NODO}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </content>
+                        <layoutData>
+                            <l:GridData span="XL12 L12 M12 S12"/>
+                        </layoutData>
+                    </Panel>
+                    <Panel expandable="true" expanded="true" stickyHeader="true" headerText="Configuración acceso usuarios:">
+                        <content>
+                            <Table id="idAUNTable" sticky="ColumnHeaders,HeaderToolbar" items="{path: 'oModelAUN>/'}" mode="MultiSelect" updateFinished="updateFinishedAUN" growing="true" growingThreshold="20" noDataText="No hay detalles para mostrar.">
+                                <headerToolbar>
+                                    <Toolbar>
+                                        <Title id="titleAUN" text="Registros (0)" level="H2" />
+                                        <ToolbarSpacer />
+                                        <Button class="sapUiSizeCompact" tooltip="Ingresar Acceso Usuario" icon="sap-icon://add" type="Emphasized" press="onAddAccesoUsuario" />
+                                        <Button class="sapUiSizeCompact" tooltip="Eliminar" icon="sap-icon://delete" type="Emphasized" press="onDeleteAccesoNodo" />
+                                    </Toolbar>
+                                </headerToolbar>
+                                <columns>
+                                    <Column minScreenWidth="Tablet" demandPopin="true">
+                                        <Text text="Usuario SAP" />
+                                    </Column>
+                                    <Column minScreenWidth="Tablet" demandPopin="true">
+                                        <Text text="Nombre" />
+                                    </Column>
+                                    <Column minScreenWidth="Tablet" demandPopin="true">
+                                        <Text text="Correo" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem vAlign="Middle">
+                                        <cells>
+                                            <ObjectIdentifier text="{oModelAUN>USERNAME}"/>
+                                            <ObjectIdentifier text="{oModelAUN>NOMBRE} {oModelAUN>APELLIDO}"/>
+                                            <ObjectIdentifier text="{oModelAUN>CORREO}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </content>
+                        <layoutData>
+                            <l:GridData span="XL12 L12 M12 S12"/>
+                        </layoutData>
+                    </Panel>
+                </l:Grid>
+            </VBox>
+        </f:content>
+        <f:footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button type="Emphasized" text="Guardar" press="onSaveCreate"/>
+                <Button type="Transparent" text="Cancelar" press="onCancelCreate"/>
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

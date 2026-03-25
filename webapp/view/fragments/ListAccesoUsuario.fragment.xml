@@ -1,0 +1,6 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <SelectDialog id="listaRegistrosUser" title="Usuarios" liveChange="handleSearch" confirm="handleClose" cancel="onCloseHandle" multiSelect="true" items="{oModelUserRole>/}">
+        <StandardListItem title="{oModelUserRole>NOMBRE} {oModelUserRole>APELLIDO}" selected="{oModelUserRole>Selected}" blocked="{oModelUserRole>Blocked}" description="{oModelUserRole>CORREO}" type="Active" />
+    </SelectDialog>
+</core:FragmentDefinition>

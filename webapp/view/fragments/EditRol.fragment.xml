@@ -1,0 +1,48 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+    <Dialog busyIndicatorDelay='0' title="Edición rol" type='Message' contentWidth="600px" class="sapUiNoContentPadding">
+        <content>
+            <IconTabBar expandable="false">
+                <items>
+                    <IconTabFilter text="Rol" icon="sap-icon://edit">
+                        <l:Grid vSpacing="0.5" hSpacing="1" width="100%">
+                            <VBox>
+                                <Label text="Nombre" />
+                                <Input id="ipNombreRolEdit" width='100%' liveChange="liveChange" value="{oModelRoles>NOMBRE}"/>
+                                <layoutData>
+                                    <l:GridData span="XL12 L12 M12 S12"/>
+                                </layoutData>
+                            </VBox>
+                            <VBox>
+                                <Label text="Descripción" />
+                                <TextArea id="ipDescrRolEdit" width='100%' rows="5" liveChange="liveChange" value="{oModelRoles>DESCRIPCION}"/>
+                                <layoutData>
+                                    <l:GridData span="XL12 L12 M12 S12"/>
+                                </layoutData>
+                            </VBox>
+                            <VBox>
+                                <Label text="Estado"/>
+                                <Select id="slEstadoRolEdit" width="100%" selectedKey="{oModelRoles>ESTADO}">
+                                    <items>
+                                        <core:ListItem key="Activo" text="Activo"/>
+                                        <core:ListItem key="Inactivo" text="Inactivo"/>
+                                    </items>
+                                </Select>
+                                <layoutData>
+                                    <l:GridData span="XL12 L12 M12 S12"/>
+                                </layoutData>
+                            </VBox>
+                        </l:Grid>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </content>
+        <beginButton>
+            <Button text="Guardar" press="onSaveEditRol" type="Emphasized"/>
+        </beginButton>
+        <endButton>
+            <Button text="Cancelar" press="onCloseEditRol"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

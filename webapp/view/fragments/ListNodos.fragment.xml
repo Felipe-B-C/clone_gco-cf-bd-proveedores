@@ -1,0 +1,53 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+    <Dialog title="Estructura Portales" type='Message' contentWidth="1200px" class="sapUiNoContentPadding">
+        <Breadcrumbs class="sapUiTinyMarginBegin" id="rutasIdE" currentLocationText="Gasco" links="{modelLinksE>/}">
+            <Link bindingContexts="{modelLinksE>}" press="pressLikBackE" text="{modelLinksE>text}"></Link>
+        </Breadcrumbs>
+        <VBox class="BackgroundCustom" width="100%">
+            <l:Grid vSpacing="0,1" hSpacing="0,1" width="auto">
+                <VBox class="sapUiSmallMargin">
+                    <Label id="lbBusqueda" text="Búsqueda:"></Label>
+                    <Input width="100%" id="idSearchE" placeholder="Buscar..." liveChange="onSearchPerfiles"></Input>
+                    <layoutData>
+                        <l:GridData span="XL12 L12 M12 S12"/>
+                    </layoutData>
+                </VBox>
+            </l:Grid>
+        </VBox>
+        <VBox>
+            <l:Grid id="gridContentIdE" vSpacing="2" hSpacing="2" width="100%" content="{ path: '/Categoria',filters: [{path: 'ID_PADRE', operator: 'EQ', value1: '0'},{path: 'APP', operator: 'EQ', value1: 'Portal'},{path: 'ID_TIPO', operator: 'NE', value1: 3}], sorter:[{path:'ID_TIPO'}, {path:'TITULO'}], events: { dataRequested: '.startedEventFolderEstructura', dataReceived: '.finishedEventFolderEstructura' }}">
+                <VBox class="cursorDefault">
+                    <VBox alignItems="Center" justifyContent="Center">
+                        <core:Icon src="{ path: 'ID_TIPO', formatter: '.formaterIconE'}" size="2rem" color="black"></core:Icon>
+                        <Text class="cursorDefault fontSizemedium non-selectable iconButton" textAlign="Center" text="{TITULO}"></Text>
+                        <CheckBox visible="{modelSettings>/visibleButonMultiSelect}" select="seleccionMultiDelete"></CheckBox>
+                    </VBox>
+                    <layoutData>
+                        <l:GridData span="XL3 L3 M6 S12"/>
+                    </layoutData>
+                </VBox>
+            </l:Grid>
+
+            <l:Grid id="gridContentIdTDE" vSpacing="2" hSpacing="1" width="100%" visible="false" content="{ path: '/Tipo_Documento', filters:{path: 'ID_TIPO_DOCUMENTO', operator: 'EQ', value1: '0'}}">
+                <VBox class="cursorDefault">
+                    <VBox alignItems="Center" justifyContent="Center">
+                        <core:Icon src="{ path: 'ORIGEN', formatter: '.formaterIconTDE'}" size="2rem" color="black"></core:Icon>
+                        <Link class="cursorDefault fontSizeSmall non-selectable iconButton" press="_getTD" textAlign="Center" text="Tipo Documento: {NOMBRE}"></Link>
+                    </VBox>
+                    <layoutData>
+                        <l:GridData span="XL3 L3 M6 S12"/>
+                    </layoutData>
+                </VBox>
+            </l:Grid>
+
+        </VBox>
+        <beginButton>
+            <Button text="Guardar" type="Emphasized" press="onSaveLocalPortal"/>
+        </beginButton>
+        <endButton>
+            <Button text="Cerrar" press="onCloseAddPerfil"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

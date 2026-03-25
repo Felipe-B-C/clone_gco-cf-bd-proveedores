@@ -1,0 +1,154 @@
+{
+  "_version": "1.82.0",
+  "sap.app": {
+    "id": "com.gasco.bd.rolperfil.app",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.4",
+      "toolsId": "e328d4fc-9a82-450a-9f89-da0ee3f6a2c3"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/v2/odata/v4/schema",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "BIBLIOTECA_DIGITAL": {
+        "uri": "/servicesTD/",
+        "type": "http"
+      },
+       
+      "BIBLIOTECA_DIGITAL-ROLES": {
+        "uri": "/roles/",
+        "type": "http"
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "config": {
+      "fullWidth": true
+    },
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.145.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.gasco.bd.rolperfil.app.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.gasco.bd.rolperfil.app.view",
+        "async": true,
+        "viewPath": "com.gasco.bd.rolperfil.app.view"
+      },
+      "routes": [
+        {
+          "name": "RouteMain",
+          "pattern": ":?query:",
+          "target": [
+            "TargetMain"
+          ]
+        },
+        {
+          "name": "CreateRol",
+          "pattern": "Creacion-Rol",
+          "target": [
+            "CreateRol"
+          ]
+        },
+        {
+          "name": "CreatePerfil",
+          "pattern": "Creacion-Perfil",
+          "target": [
+            "CreatePerfil"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetMain": {
+          "id": "Main",
+          "name": "Main"
+        },
+        "CreateRol": {
+          "viewName": "CreateRol",
+          "viewLevel": 1,
+          "viewId": "CreateRol"
+        },
+        "CreatePerfil": {
+          "viewName": "CreatePerfil",
+          "viewLevel": 1,
+          "viewId": "CreatePerfil"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.gasco.bd.rolperfil.app.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "com.gasco.bd.rolperfil"
+  }
+}

@@ -1,0 +1,1284 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes" ?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx">
+    <edmx:DataServices xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" m:DataServiceVersion="2.0">
+        <Schema Namespace="GESTOR_DOCUMENTAL.services" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="RecientesType">
+                <Key>
+                    <PropertyRef Name="ID_RECIENTES" />
+                </Key>
+                <Property Name="ID_RECIENTES" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_VISITAS" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_DETALLE" Type="Edm.Int32" Nullable="false" />
+                <Property Name="FECHA" Type="Edm.DateTime" />
+                <Property Name="HORA" Type="Edm.Time" />
+            </EntityType>
+            <EntityType Name="Node_NameType">
+                <Key>
+                    <PropertyRef Name="ID_NODE_NAME" />
+                </Key>
+                <Property Name="ID_NODE_NAME" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_METADATA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_NODO" Type="Edm.Int32" Nullable="false" />
+            </EntityType>
+            <EntityType Name="Busqueda_TagType">
+                <Key>
+                    <PropertyRef Name="ID_BUSQUEDA_TAG" />
+                </Key>
+                <Property Name="ID_BUSQUEDA_TAG" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_PORTAL" Type="Edm.Int32" />
+                <Property Name="ID_TAG" Type="Edm.Int32" />
+                <Property Name="FECHA" Type="Edm.DateTime" />
+                <Property Name="HORA" Type="Edm.Time" />
+            </EntityType>
+            <EntityType Name="Busqueda_CriteriosType">
+                <Key>
+                    <PropertyRef Name="ID_BUSQUEDA_CRITERIOS" />
+                </Key>
+                <Property Name="ID_BUSQUEDA_CRITERIOS" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_PORTAL" Type="Edm.Int32" />
+                <Property Name="NOMBRE_CRITERIO" Type="Edm.String" MaxLength="500" />
+                <Property Name="FECHA" Type="Edm.DateTime" />
+                <Property Name="HORA" Type="Edm.Time" />
+            </EntityType>
+            <EntityType Name="BackrollType">
+                <Key>
+                    <PropertyRef Name="ID_BACKROLL" />
+                </Key>
+                <Property Name="ID_BACKROLL" Type="Edm.Int32" Nullable="false" />
+                <Property Name="QUERY" Type="Edm.String" MaxLength="5000" />
+            </EntityType>
+            <EntityType Name="LogsType">
+                <Key>
+                    <PropertyRef Name="LOG_ID" />
+                </Key>
+                <Property Name="LOG_ID" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_USUARIO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_ORIGEN" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ACCION" Type="Edm.String" Nullable="false" MaxLength="200" />
+                <Property Name="DESCRIPCION" Type="Edm.String" Nullable="false" MaxLength="200" />
+                <Property Name="FECHA" Type="Edm.DateTime" Nullable="false" />
+                <Property Name="HORA" Type="Edm.String" Nullable="false" MaxLength="15" />
+            </EntityType>
+            <EntityType Name="OrigenType">
+                <Key>
+                    <PropertyRef Name="ID_ORIGEN" />
+                </Key>
+                <Property Name="ID_ORIGEN" Type="Edm.Int32" Nullable="false" />
+                <Property Name="TITULO" Type="Edm.String" Nullable="false" MaxLength="100" />
+            </EntityType>
+            <EntityType Name="Administrador_PortalType">
+                <Key>
+                    <PropertyRef Name="ID_ADMINISTRADOR_PORTAL" />
+                </Key>
+                <Property Name="ID_ADMINISTRADOR_PORTAL" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_USUARIO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_PORTAL" Type="Edm.Int32" Nullable="false" />
+            </EntityType>
+            <EntityType Name="Sap_EstandarType">
+                <Key>
+                    <PropertyRef Name="ID_SAP_ESTANDAR" />
+                </Key>
+                <Property Name="ID_SAP_ESTANDAR" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_PRO" Type="Edm.Int32" />
+                <Property Name="ID_APP" Type="Edm.Int32" />
+                <Property Name="TRX_SAP" Type="Edm.String" MaxLength="10" />
+                <Property Name="BUS" Type="Edm.String" MaxLength="7" />
+                <Property Name="ID_KEY" Type="Edm.String" MaxLength="50" />
+            </EntityType>
+            <EntityType Name="Metadata_ListaType">
+                <Key>
+                    <PropertyRef Name="ID_METADATA_LISTA" />
+                </Key>
+                <Property Name="ID_METADATA_LISTA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="NOMBRE_ATRIBUTO" Type="Edm.String" MaxLength="50" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" />
+                <Property Name="VALUE" Type="Edm.String" MaxLength="100" />
+                <Property Name="ID_NODO" Type="Edm.Int32" />
+                <NavigationProperty Name="ListaMetadataToTD" Relationship="GESTOR_DOCUMENTAL.services.ListaMetadataToTDType" FromRole="Metadata_ListaPrincipal" ToRole="Tipo_DocumentoDependent" />
+            </EntityType>
+            <EntityType Name="PathSPType">
+                <Key>
+                    <PropertyRef Name="PATH" />
+                </Key>
+                <Property Name="PATH" Type="Edm.String" Nullable="false" MaxLength="10" />
+                <Property Name="URL_APP_PIVOTE" Type="Edm.String" MaxLength="500" />
+            </EntityType>
+            <EntityType Name="Accion_AppType">
+                <Key>
+                    <PropertyRef Name="ID_ACCION_APP" />
+                </Key>
+                <Property Name="ID_ACCION_APP" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_ACCION" Type="Edm.Int32" />
+                <Property Name="COD_APLICACION" Type="Edm.String" MaxLength="255" />
+                <NavigationProperty Name="Accion_AppTOAccion" Relationship="GESTOR_DOCUMENTAL.services.Accion_AppTOAccionType" FromRole="Accion_AppPrincipal" ToRole="AccionDependent" />
+            </EntityType>
+            <EntityType Name="AccionType">
+                <Key>
+                    <PropertyRef Name="ID_ACCION" />
+                </Key>
+                <Property Name="ID_ACCION" Type="Edm.Int32" Nullable="false" />
+                <Property Name="NOMBRE" Type="Edm.String" MaxLength="255" />
+            </EntityType>
+            <EntityType Name="VisitasType">
+                <Key>
+                    <PropertyRef Name="ID_VISITAS" />
+                </Key>
+                <Property Name="ID_VISITAS" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_USUARIO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="FECHA" Type="Edm.DateTime" />
+                <Property Name="HORA" Type="Edm.Time" />
+                <Property Name="ID_PORTAL" Type="Edm.Int32" />
+            </EntityType>
+            <EntityType Name="CargasType">
+                <Key>
+                    <PropertyRef Name="ID_CARGAS" />
+                </Key>
+                <Property Name="ID_CARGAS" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_VISITAS" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_DETALLE" Type="Edm.Int32" Nullable="false" />
+            </EntityType>
+            <EntityType Name="Roles_Tipo_DocumentoType">
+                <Key>
+                    <PropertyRef Name="ID_ROLESXTD" />
+                </Key>
+                <Property Name="ID_ROLESXTD" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_ROLES" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" />
+                <NavigationProperty Name="rolesToTipoDocumento" Relationship="GESTOR_DOCUMENTAL.services.rolesToTipoDocumentoType" FromRole="Roles_Tipo_DocumentoPrincipal" ToRole="Tipo_DocumentoDependent" />
+            </EntityType>
+            <EntityType Name="AlertasType">
+                <Key>
+                    <PropertyRef Name="ALE_ID" />
+                </Key>
+                <Property Name="ALE_ID" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ALE_ASUNTO" Type="Edm.String" Nullable="false" MaxLength="100" />
+                <Property Name="ALE_DESTINATARIO" Type="Edm.String" Nullable="false" MaxLength="100" />
+                <Property Name="ALE_BODY" Type="Edm.String" Nullable="false" MaxLength="500" />
+                <Property Name="ESTADO" Type="Edm.Int32" />
+                <Property Name="ID_TIPODOCUMENTOXALERTA" Type="Edm.Int32" />
+                <Property Name="ID_PORTALXALERTA" Type="Edm.Int32" />
+                <Property Name="ID_ACTIVIDADXALERTA" Type="Edm.Int32" />
+                <NavigationProperty Name="AlertaToEstadoTx" Relationship="GESTOR_DOCUMENTAL.services.AlertaToEstadoTxType" FromRole="AlertasPrincipal" ToRole="Estado_TxDependent" />
+            </EntityType>
+            <EntityType Name="Portal_AlertasType">
+                <Key>
+                    <PropertyRef Name="ID_PORTALXALERTA" />
+                </Key>
+                <Property Name="ID_PORTALXALERTA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_PORTAL" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ALE_ID" Type="Edm.Int32" Nullable="false" />
+            </EntityType>
+            <EntityType Name="Tipo_Documento_AlertasType">
+                <Key>
+                    <PropertyRef Name="ID_TIPODOCUMENTOXALERTA" />
+                </Key>
+                <Property Name="ID_TIPODOCUMENTOXALERTA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ALE_ID" Type="Edm.Int32" Nullable="false" />
+            </EntityType>
+            <EntityType Name="Actividad_AlertasType">
+                <Key>
+                    <PropertyRef Name="ID_ACTIVIDADXALERTA" />
+                </Key>
+                <Property Name="ID_ACTIVIDADXALERTA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_ACTIVIDADES" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ALE_ID" Type="Edm.Int32" Nullable="false" />
+            </EntityType>
+            <EntityType Name="ActividadesType">
+                <Key>
+                    <PropertyRef Name="ID_ACTIVIDADES" />
+                </Key>
+                <Property Name="ID_ACTIVIDADES" Type="Edm.Int32" Nullable="false" />
+                <Property Name="NOMBRE" Type="Edm.String" MaxLength="255" />
+                <Property Name="ID_ACCION" Type="Edm.Int32" />
+            </EntityType>
+            <EntityType Name="Detalle_VisualizacionType">
+                <Key>
+                    <PropertyRef Name="ID_DETALLE_VISUALIZACION" />
+                </Key>
+                <Property Name="ID_DETALLE_VISUALIZACION" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_DETALLE" Type="Edm.String" MaxLength="255" />
+                <Property Name="FECHA_CARGA" Type="Edm.DateTime" />
+                <Property Name="ID_USUARIO" Type="Edm.Int32" />
+                <Property Name="FECHA_VENCIMIENTO" Type="Edm.DateTime" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" />
+                <Property Name="TIPO_ALMACENAMIENTO" Type="Edm.Int32" />
+                <Property Name="ID_PROVEEDORES_ALMACENAMIENTO" Type="Edm.Int32" />
+                <NavigationProperty Name="DetVisToUsuario" Relationship="GESTOR_DOCUMENTAL.services.DetVisToUsuarioType" FromRole="Detalle_VisualizacionPrincipal" ToRole="UsuarioDependent" />
+                <NavigationProperty Name="DetVisToDetalle" Relationship="GESTOR_DOCUMENTAL.services.DetVisToDetalleType" FromRole="Detalle_VisualizacionPrincipal" ToRole="DetalleDependent" />
+                <NavigationProperty Name="DetVisToTD" Relationship="GESTOR_DOCUMENTAL.services.DetVisToTDType" FromRole="Detalle_VisualizacionPrincipal" ToRole="Tipo_DocumentoDependent" />
+                <NavigationProperty Name="DetVisToAlm" Relationship="GESTOR_DOCUMENTAL.services.DetVisToAlmType" FromRole="Detalle_VisualizacionPrincipal" ToRole="Tipo_AlmacenamientoDependent" />
+            </EntityType>
+            <EntityType Name="Tipo_AlmacenamientoType">
+                <Key>
+                    <PropertyRef Name="ID_TIPO_ALMACENAMIENTO" />
+                </Key>
+                <Property Name="ID_TIPO_ALMACENAMIENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="NOMBRE_ALMACENAMIENTO" Type="Edm.String" MaxLength="255" />
+            </EntityType>
+            <EntityType Name="FavoritosType">
+                <Key>
+                    <PropertyRef Name="ID_FAVORITOS" />
+                </Key>
+                <Property Name="ID_FAVORITOS" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_USUARIO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_PORTAL" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_CATEGORIA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" />
+            </EntityType>
+            <EntityType Name="BusquedasType">
+                <Key>
+                    <PropertyRef Name="ID_BUSQUEDAS" />
+                </Key>
+                <Property Name="ID_BUSQUEDAS" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_VISITAS" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_BUSQUEDA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="VALOR_BUSQUEDA" Type="Edm.String" Nullable="false" MaxLength="100" />
+            </EntityType>
+            <EntityType Name="tipo_BusquedasType">
+                <Key>
+                    <PropertyRef Name="ID_TIPO_BUSQUEDA" />
+                </Key>
+                <Property Name="ID_TIPO_BUSQUEDA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="DESCRIPCION_BUSQUEDA" Type="Edm.String" Nullable="false" MaxLength="100" />
+            </EntityType>
+            <EntityType Name="TagType">
+                <Key>
+                    <PropertyRef Name="ID_TAG" />
+                </Key>
+                <Property Name="ID_TAG" Type="Edm.Int32" Nullable="false" />
+                <Property Name="NOMBRE_TAG" Type="Edm.String" Nullable="false" MaxLength="300" />
+                <Property Name="ESTADO" Type="Edm.String" MaxLength="20" />
+            </EntityType>
+            <EntityType Name="Tag_PortalType">
+                <Key>
+                    <PropertyRef Name="ID_TAGXPORTAL" />
+                </Key>
+                <Property Name="ID_TAGXPORTAL" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TAG" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_CATEGORIA" Type="Edm.Int32" Nullable="false" />
+                <NavigationProperty Name="TxPortalToTag" Relationship="GESTOR_DOCUMENTAL.services.TxPortalToTagType" FromRole="Tag_PortalPrincipal" ToRole="TagDependent" />
+                <NavigationProperty Name="tagPortalToPortal" Relationship="GESTOR_DOCUMENTAL.services.tagPortalToPortalType" FromRole="Tag_PortalPrincipal" ToRole="CategoriaDependent" />
+            </EntityType>
+            <EntityType Name="DocObl_DetalleType">
+                <Key>
+                    <PropertyRef Name="ID_DOC_OBL_DET" />
+                </Key>
+                <Property Name="ID_DOC_OBL_DET" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_DOC_OBL" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_DETALLE" Type="Edm.Int32" />
+            </EntityType>
+            <EntityType Name="Tag_TdType">
+                <Key>
+                    <PropertyRef Name="ID_TAGXTD" />
+                </Key>
+                <Property Name="ID_TAGXTD" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TAG" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <NavigationProperty Name="tagTipoDocToTipoDoc" Relationship="GESTOR_DOCUMENTAL.services.tagTipoDocToTipoDocType" FromRole="Tag_TdPrincipal" ToRole="Tipo_DocumentoDependent" />
+            </EntityType>
+            <EntityType Name="Doc_OblType">
+                <Key>
+                    <PropertyRef Name="ID_DOC_OBL" />
+                </Key>
+                <Property Name="ID_DOC_OBL" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="NOMBRE_DOCUMENTO" Type="Edm.String" Nullable="false" MaxLength="100" />
+                <Property Name="OBLIGATORIO" Type="Edm.String" Nullable="false" MaxLength="10" />
+                <Property Name="DESCRIPCION" Type="Edm.String" MaxLength="2000" />
+            </EntityType>
+            <EntityType Name="VersionamientoType">
+                <Key>
+                    <PropertyRef Name="ID_VERSIONAMIENTO" />
+                </Key>
+                <Property Name="ID_VERSIONAMIENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="VERSION" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_DETALLE" Type="Edm.Int32" Nullable="false" />
+                <Property Name="URL_DETALLE" Type="Edm.String" Nullable="false" MaxLength="500" />
+                <Property Name="FECHA_CARGA" Type="Edm.DateTime" />
+                <Property Name="SIZE" Type="Edm.Double" />
+                <Property Name="USUARIO" Type="Edm.String" MaxLength="300" />
+                <Property Name="URL_BEFORE" Type="Edm.String" MaxLength="500" />
+                <Property Name="ACTIVO" Type="Edm.String" MaxLength="1" />
+            </EntityType>
+            <EntityType Name="PortalesType">
+                <Key>
+                    <PropertyRef Name="ID_SEQ_PORTAL" />
+                </Key>
+                <Property Name="ID_SEQ_PORTAL" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_PORTAL" Type="Edm.Int32" />
+                <Property Name="TIPO" Type="Edm.String" MaxLength="100" />
+                <Property Name="ID_DOCUMENTO" Type="Edm.Int32" />
+                <Property Name="ID_NODO_DETALLE" Type="Edm.Int32" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" />
+                <Property Name="ID_NODO_CONTENIDO" Type="Edm.Int32" />
+                <Property Name="ID_TIPO" Type="Edm.Int32" />
+                <Property Name="TITULO" Type="Edm.String" MaxLength="200" />
+            </EntityType>
+            <EntityType Name="Prop_tipo_DocType">
+                <Key>
+                    <PropertyRef Name="ID_PROPIEDAD" />
+                </Key>
+                <Property Name="ID_PROPIEDAD" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_CATEGORIA_NODO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="FORMATO" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="PESO" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="TIPO_DOCUENTO" Type="Edm.Int32" />
+                <NavigationProperty Name="PropDocumentoToTipoDoc" Relationship="GESTOR_DOCUMENTAL.services.PropDocumentoToTipoDocType" FromRole="Prop_tipo_DocPrincipal" ToRole="FormatosDependent" />
+            </EntityType>
+            <EntityType Name="IndexType">
+                <Key>
+                    <PropertyRef Name="ID_INDEX" />
+                </Key>
+                <Property Name="ID_INDEX" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_APP" Type="Edm.Int32" />
+                <Property Name="ID_PROCESO" Type="Edm.Int32" />
+                <Property Name="ID_NODO" Type="Edm.Int32" />
+                <Property Name="APP_ORIGEN" Type="Edm.String" MaxLength="50" />
+            </EntityType>
+            <EntityType Name="ValidacionType">
+                <Key>
+                    <PropertyRef Name="ID_VALIDACION" />
+                </Key>
+                <Property Name="ID_VALIDACION" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_CATEGORIA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="TIPO_DATO" Type="Edm.String" MaxLength="50" />
+                <Property Name="TABLA_SAP" Type="Edm.String" MaxLength="100" />
+                <Property Name="CAMPO_TABLA_SAP" Type="Edm.String" MaxLength="300" />
+                <Property Name="LARGO_DATO" Type="Edm.String" MaxLength="10" />
+                <Property Name="FORMATO_FECHA" Type="Edm.String" MaxLength="40" />
+            </EntityType>
+            <EntityType Name="MetadataType">
+                <Key>
+                    <PropertyRef Name="ID_METADATA" />
+                </Key>
+                <Property Name="ID_METADATA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ATRIBUTO" Type="Edm.String" Nullable="false" MaxLength="300" />
+                <Property Name="TIPO_ATRIBUTO" Type="Edm.String" Nullable="false" MaxLength="300" />
+                <Property Name="OBLIGATORIEDAD" Type="Edm.String" MaxLength="3" />
+                <Property Name="ID_DOCUMENTO" Type="Edm.Int32" />
+                <Property Name="ORIGEN" Type="Edm.String" MaxLength="20" />
+                <Property Name="TIPO" Type="Edm.String" MaxLength="30" />
+                <Property Name="ID_NODO" Type="Edm.Int32" />
+                <Property Name="NOMBRETABLA" Type="Edm.String" MaxLength="255" />
+                <Property Name="NOMBRECAMPO" Type="Edm.String" MaxLength="255" />
+                <Property Name="FORMATOFECHA" Type="Edm.String" MaxLength="255" />
+                <Property Name="ESTADO" Type="Edm.String" MaxLength="20" />
+            </EntityType>
+            <EntityType Name="Metadata_ValueType">
+                <Key>
+                    <PropertyRef Name="ID_METADATA_VALUE" />
+                    <PropertyRef Name="PERIODO" />
+                </Key>
+                <Property Name="ID_METADATA_VALUE" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_METADATA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ATRIBUTO" Type="Edm.String" MaxLength="300" />
+                <Property Name="TIPO_ATRIBUTO" Type="Edm.String" MaxLength="300" />
+                <Property Name="OBLIGATORIEDAD" Type="Edm.String" MaxLength="2" />
+                <Property Name="VALUE" Type="Edm.String" MaxLength="1000" />
+                <Property Name="VALUEDATE" Type="Edm.DateTime" />
+                <Property Name="VALUETIME" Type="Edm.Time" />
+                <Property Name="ID_DOCUMENTO" Type="Edm.Int32" />
+                <Property Name="ORIGEN" Type="Edm.String" MaxLength="20" />
+                <Property Name="ID_DETALLE" Type="Edm.Int32" />
+                <Property Name="PERIODO" Type="Edm.String" Nullable="false" MaxLength="10" />
+            </EntityType>
+            <EntityType Name="RolesType">
+                <Key>
+                    <PropertyRef Name="ID_ROLES" />
+                </Key>
+                <Property Name="ID_ROLES" Type="Edm.Int32" Nullable="false" />
+                <Property Name="DESCRIPCION" Type="Edm.String" Nullable="false" MaxLength="255" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" />
+                <Property Name="NOMBRE" Type="Edm.String" MaxLength="100" />
+                <Property Name="NOMBRE_TIPO_DOCUMENTO" Type="Edm.String" MaxLength="255" />
+                <Property Name="ESTADO" Type="Edm.String" MaxLength="25" />
+                <Property Name="ID_NODO" Type="Edm.Int32" />
+                <NavigationProperty Name="rolToAcciones" Relationship="GESTOR_DOCUMENTAL.services.rolToAccionesType" FromRole="RolesPrincipal" ToRole="Roles_AccionesDependent" />
+            </EntityType>
+            <EntityType Name="PerfilesType">
+                <Key>
+                    <PropertyRef Name="ID_PERFILES" />
+                </Key>
+                <Property Name="ID_PERFILES" Type="Edm.Int32" Nullable="false" />
+                <Property Name="DESCRIPCION" Type="Edm.String" Nullable="false" MaxLength="255" />
+                <Property Name="NOMBRE_PERFIL" Type="Edm.String" MaxLength="100" />
+                <Property Name="ESTADO" Type="Edm.String" MaxLength="25" />
+            </EntityType>
+            <EntityType Name="Estrategia_LiberacionType">
+                <Key>
+                    <PropertyRef Name="ID_EST_LIB" />
+                </Key>
+                <Property Name="ID_EST_LIB" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ESTADO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <NavigationProperty Name="ELibToESTADO" Relationship="GESTOR_DOCUMENTAL.services.ELibToESTADOType" FromRole="Estrategia_LiberacionPrincipal" ToRole="EstadoDependent" />
+                <NavigationProperty Name="ELibToTipoDocumento" Relationship="GESTOR_DOCUMENTAL.services.ELibToTipoDocumentoType" FromRole="Estrategia_LiberacionPrincipal" ToRole="Tipo_DocumentoDependent" />
+            </EntityType>
+            <EntityType Name="EstadoType">
+                <Key>
+                    <PropertyRef Name="ID_ESTADO" />
+                </Key>
+                <Property Name="ID_ESTADO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="DESCRIPCION" Type="Edm.String" Nullable="false" MaxLength="100" />
+            </EntityType>
+            <EntityType Name="NivelesType">
+                <Key>
+                    <PropertyRef Name="NIVEL" />
+                    <PropertyRef Name="ID_EST_LIB" />
+                    <PropertyRef Name="NOMBREAPROBADOR" />
+                </Key>
+                <Property Name="NIVEL" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_EST_LIB" Type="Edm.Int32" Nullable="false" />
+                <Property Name="NOMBREAPROBADOR" Type="Edm.String" Nullable="false" MaxLength="100" />
+                <Property Name="ESTADO" Type="Edm.Int32" />
+                <Property Name="ID_USUARIO" Type="Edm.Int32" />
+                <NavigationProperty Name="NivToEstLib" Relationship="GESTOR_DOCUMENTAL.services.NivToEstLibType" FromRole="NivelesPrincipal" ToRole="Estrategia_LiberacionDependent" />
+            </EntityType>
+            <EntityType Name="Tipo_Documento_FisicoType">
+                <Key>
+                    <PropertyRef Name="ID_TIPO_DOCUMENTO_FISICO" />
+                </Key>
+                <Property Name="ID_TIPO_DOCUMENTO_FISICO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_NODO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="EMPRESA_RESPONSABLE" Type="Edm.Int32" Nullable="false" />
+                <Property Name="DESCRIPCION" Type="Edm.String" Nullable="false" MaxLength="300" />
+                <Property Name="G_FISICA" Type="Edm.String" Nullable="false" MaxLength="200" />
+                <Property Name="TEMPORABILIDAD" Type="Edm.String" MaxLength="20" />
+                <Property Name="OBLIGATORIEDAD" Type="Edm.String" MaxLength="2" />
+                <Property Name="CARDINALIDAD" Type="Edm.String" MaxLength="20" />
+                <Property Name="RESPONSABLE" Type="Edm.String" MaxLength="255" />
+                <Property Name="FECHA_CREACION" Type="Edm.DateTime" />
+                <NavigationProperty Name="tdFisicoToEmpresaResponsable" Relationship="GESTOR_DOCUMENTAL.services.tdFisicoToEmpresaResponsableType" FromRole="Tipo_Documento_FisicoPrincipal" ToRole="Proveedores_AlmacenamientoDependent" />
+                <NavigationProperty Name="tdFisicoToTipoDocumento" Relationship="GESTOR_DOCUMENTAL.services.tdFisicoToTipoDocumentoType" FromRole="Tipo_Documento_FisicoPrincipal" ToRole="Tipo_DocumentoDependent" />
+            </EntityType>
+            <EntityType Name="Tipo_Documento_DigitalType">
+                <Key>
+                    <PropertyRef Name="ID_TIPO_DOCUMENTO_DIGITAL" />
+                </Key>
+                <Property Name="ID_TIPO_DOCUMENTO_DIGITAL" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_NODO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="EMPRESA_RESPONSABLE" Type="Edm.Int32" Nullable="false" />
+                <Property Name="DESCRIPCION" Type="Edm.String" Nullable="false" MaxLength="300" />
+                <Property Name="G_FISICA" Type="Edm.String" Nullable="false" MaxLength="200" />
+                <Property Name="TEMPORABILIDAD" Type="Edm.String" MaxLength="20" />
+                <Property Name="OBLIGATORIEDAD" Type="Edm.String" MaxLength="2" />
+                <Property Name="CARDINALIDAD" Type="Edm.String" MaxLength="20" />
+                <Property Name="RESPONSABLE" Type="Edm.String" MaxLength="255" />
+                <Property Name="FECHA_CREACION" Type="Edm.DateTime" />
+                <NavigationProperty Name="tdDigitalToEmpresaResponsable" Relationship="GESTOR_DOCUMENTAL.services.tdDigitalToEmpresaResponsableType" FromRole="Tipo_Documento_DigitalPrincipal" ToRole="Proveedores_AlmacenamientoDependent" />
+                <NavigationProperty Name="tdDigitalToTipoDocumento" Relationship="GESTOR_DOCUMENTAL.services.tdDigitalToTipoDocumentoType" FromRole="Tipo_Documento_DigitalPrincipal" ToRole="Tipo_DocumentoDependent" />
+            </EntityType>
+            <EntityType Name="Proveedores_AlmacenamientoType">
+                <Key>
+                    <PropertyRef Name="ID_PROVEEDORES_ALMACENAMIENTO" />
+                </Key>
+                <Property Name="ID_PROVEEDORES_ALMACENAMIENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="NOMBRE" Type="Edm.String" Nullable="false" MaxLength="100" />
+                <Property Name="CORREO" Type="Edm.String" Nullable="false" MaxLength="100" />
+                <Property Name="CONTACTO" Type="Edm.String" Nullable="false" MaxLength="20" />
+                <Property Name="RESPONSABLE" Type="Edm.String" Nullable="false" MaxLength="100" />
+                <Property Name="ALMACENAMIENTO" Type="Edm.String" MaxLength="20" />
+                <NavigationProperty Name="proveedorToDigital" Relationship="GESTOR_DOCUMENTAL.services.proveedorToDigitalType" FromRole="Proveedores_AlmacenamientoPrincipal" ToRole="Tipo_Documento_DigitalDependent" />
+                <NavigationProperty Name="proveedorToFisico" Relationship="GESTOR_DOCUMENTAL.services.proveedorToFisicoType" FromRole="Proveedores_AlmacenamientoPrincipal" ToRole="Tipo_Documento_FisicoDependent" />
+            </EntityType>
+            <EntityType Name="Tipo_DocumentoType">
+                <Key>
+                    <PropertyRef Name="ID_TIPO_DOCUMENTO" />
+                    <PropertyRef Name="ID_NODO" />
+                </Key>
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_NODO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_WF" Type="Edm.Int32" Nullable="false" />
+                <Property Name="NOMBRE" Type="Edm.String" Nullable="false" MaxLength="300" />
+                <Property Name="DESCRIPCION" Type="Edm.String" Nullable="false" MaxLength="300" />
+                <Property Name="G_DIGITAL" Type="Edm.String" MaxLength="255" />
+                <Property Name="DESCRIPCION_DIGITAL" Type="Edm.String" MaxLength="255" />
+                <Property Name="ORIGEN" Type="Edm.String" MaxLength="100" />
+                <Property Name="ID_TIPO_DOCUMENTO_ORIGINAL" Type="Edm.Int32" />
+                <Property Name="RUTA" Type="Edm.String" DefaultValue="" MaxLength="5000" />
+                <NavigationProperty Name="TipoDocToCategoria" Relationship="GESTOR_DOCUMENTAL.services.TipoDocToCategoriaType" FromRole="Tipo_DocumentoPrincipal" ToRole="CategoriaDependent" />
+            </EntityType>
+            <EntityType Name="Adjunto_PreguntaType">
+                <Key>
+                    <PropertyRef Name="ID_ADJUNTO_PREGUNTA" />
+                </Key>
+                <Property Name="ID_ADJUNTO_PREGUNTA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_PREGUNTA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="URL" Type="Edm.String" Nullable="false" MaxLength="600" />
+                <Property Name="TITULO_ADJUNTO" Type="Edm.String" Nullable="false" MaxLength="400" />
+            </EntityType>
+            <EntityType Name="VisualizadorType">
+                <Key>
+                    <PropertyRef Name="ID_VISUALIZADOR" />
+                </Key>
+                <Property Name="ID_VISUALIZADOR" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_USUARIO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_CATEGORIA" Type="Edm.Int32" Nullable="false" />
+                <NavigationProperty Name="VizualizadorToUser" Relationship="GESTOR_DOCUMENTAL.services.VizualizadorToUserType" FromRole="VisualizadorPrincipal" ToRole="UsuarioDependent" />
+                <NavigationProperty Name="VisualizadorCategoria" Relationship="GESTOR_DOCUMENTAL.services.VisualizadorCategoriaType" FromRole="VisualizadorPrincipal" ToRole="CategoriaDependent" />
+            </EntityType>
+            <EntityType Name="Tipo_VisualizadorType">
+                <Key>
+                    <PropertyRef Name="ID_TIPO_VISUALIZADOR" />
+                </Key>
+                <Property Name="ID_TIPO_VISUALIZADOR" Type="Edm.Int32" Nullable="false" />
+                <Property Name="NOMBRE" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="APP" Type="Edm.String" MaxLength="30" />
+            </EntityType>
+            <EntityType Name="FormatosType">
+                <Key>
+                    <PropertyRef Name="ID_FORMATOS" />
+                </Key>
+                <Property Name="ID_FORMATOS" Type="Edm.Int32" Nullable="false" />
+                <Property Name="NOMBRE_FORMATO" Type="Edm.String" MaxLength="50" />
+                <Property Name="MYMETYPE" Type="Edm.String" MaxLength="200" />
+                <Property Name="EXTENSION" Type="Edm.String" MaxLength="50" />
+            </EntityType>
+            <EntityType Name="PreguntaType">
+                <Key>
+                    <PropertyRef Name="ID_PREGUNTA" />
+                </Key>
+                <Property Name="ID_PREGUNTA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="PREGUNTA" Type="Edm.String" Nullable="false" MaxLength="400" />
+                <Property Name="RESPUESTA" Type="Edm.String" Nullable="false" MaxLength="1000" />
+                <Property Name="ID_CATEGORIA" Type="Edm.Int32" />
+                <NavigationProperty Name="preguntaToCategoria" Relationship="GESTOR_DOCUMENTAL.services.preguntaToCategoriaType" FromRole="PreguntaPrincipal" ToRole="CategoriaDependent" />
+            </EntityType>
+            <EntityType Name="CategoriaType">
+                <Key>
+                    <PropertyRef Name="ID_CATEGORIA" />
+                </Key>
+                <Property Name="ID_CATEGORIA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_PADRE" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="TITULO" Type="Edm.String" Nullable="false" MaxLength="300" />
+                <Property Name="USERNAME" Type="Edm.String" MaxLength="40" />
+                <Property Name="NOMBRE" Type="Edm.String" MaxLength="40" />
+                <Property Name="MAIL" Type="Edm.String" MaxLength="50" />
+                <Property Name="DESCRIPCION" Type="Edm.String" MaxLength="300" />
+                <Property Name="ID_TIPO_VISUALIZADOR" Type="Edm.Int32" />
+                <Property Name="URL_IMAGEN" Type="Edm.String" MaxLength="300" />
+                <Property Name="URL_ICONO" Type="Edm.String" MaxLength="500" />
+                <Property Name="ORIGEN" Type="Edm.String" MaxLength="100" />
+                <Property Name="APP" Type="Edm.String" MaxLength="100" />
+                <Property Name="PATHSP" Type="Edm.String" MaxLength="500" />
+                <Property Name="BREADCRUMS" Type="Edm.String" MaxLength="255" />
+                <Property Name="APP_DATOS" Type="Edm.String" MaxLength="70" />
+                <Property Name="ID_CATEGORIA_ESPEJO" Type="Edm.Int32" />
+                <Property Name="ID_VINCULANTE" Type="Edm.Int32" />
+                <Property Name="GRUPO" Type="Edm.String" MaxLength="200" />
+                <Property Name="ESTADO" Type="Edm.String" MaxLength="20" />
+                <Property Name="OBJID" Type="Edm.String" MaxLength="50" />
+                <NavigationProperty Name="tipoCategoria" Relationship="GESTOR_DOCUMENTAL.services.tipoCategoriaType" FromRole="CategoriaPrincipal" ToRole="Tipo_CategoriaDependent" />
+                <NavigationProperty Name="tipoVisualizacion" Relationship="GESTOR_DOCUMENTAL.services.tipoVisualizacionType" FromRole="CategoriaPrincipal" ToRole="Tipo_VisualizadorDependent" />
+            </EntityType>
+            <EntityType Name="Tipo_CategoriaType">
+                <Key>
+                    <PropertyRef Name="ID_TIPO" />
+                </Key>
+                <Property Name="ID_TIPO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="NOMBRE" Type="Edm.String" Nullable="false" MaxLength="40" />
+            </EntityType>
+            <EntityType Name="DocumentoType">
+                <Key>
+                    <PropertyRef Name="ID_DOCUMENTO" />
+                </Key>
+                <Property Name="ID_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="VERSION" Type="Edm.Int32" Nullable="false" />
+                <Property Name="NOMBRE" Type="Edm.String" Nullable="false" MaxLength="255" />
+                <Property Name="ESTADO_WF" Type="Edm.String" Nullable="false" MaxLength="40" />
+                <Property Name="UFH_CREAR" Type="Edm.DateTime" Nullable="false" />
+                <Property Name="UFH_CARGA" Type="Edm.DateTime" Nullable="false" />
+                <Property Name="DESCRIPCION" Type="Edm.String" Nullable="false" MaxLength="200" />
+                <Property Name="SIGUIENTELIBERADOR" Type="Edm.String" MaxLength="200" />
+                <NavigationProperty Name="DocumentoToTipoDocumento" Relationship="GESTOR_DOCUMENTAL.services.DocumentoToTipoDocumentoType" FromRole="DocumentoPrincipal" ToRole="Tipo_DocumentoDependent" />
+            </EntityType>
+            <EntityType Name="DetalleType">
+                <Key>
+                    <PropertyRef Name="ID_DETALLE" />
+                </Key>
+                <Property Name="ID_DETALLE" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_CATEGORIA_HOJA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_SISTEMA_REF" Type="Edm.Int32" Nullable="false" />
+                <Property Name="URL" Type="Edm.String" Nullable="false" MaxLength="500" />
+                <Property Name="NODO_HIJO" Type="Edm.Int32" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" />
+                <Property Name="TITULO" Type="Edm.String" MaxLength="500" />
+                <Property Name="TYPE" Type="Edm.String" MaxLength="200" />
+                <Property Name="PROCESO" Type="Edm.Int32" />
+            </EntityType>
+            <EntityType Name="LogType">
+                <Key>
+                    <PropertyRef Name="ID_LOG" />
+                </Key>
+                <Property Name="ID_LOG" Type="Edm.Int32" Nullable="false" />
+                <Property Name="USUARIO" Type="Edm.String" Nullable="false" MaxLength="30" />
+                <Property Name="ACCION" Type="Edm.String" Nullable="false" MaxLength="200" />
+                <Property Name="DESCRIPCION" Type="Edm.String" Nullable="false" MaxLength="200" />
+                <Property Name="FECHA" Type="Edm.DateTime" Nullable="false" />
+                <Property Name="HORA" Type="Edm.String" Nullable="false" MaxLength="15" />
+            </EntityType>
+            <EntityType Name="Nodo_BusquedaType">
+                <Key>
+                    <PropertyRef Name="ID_BUSQUEDA" />
+                </Key>
+                <Property Name="ID_BUSQUEDA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ATRIBUTO" Type="Edm.String" Nullable="false" MaxLength="300" />
+                <Property Name="ID_NODO" Type="Edm.Int32" />
+                <Property Name="LABEL" Type="Edm.String" MaxLength="255" />
+                <Property Name="ID_PORTAL" Type="Edm.Int32" />
+            </EntityType>
+            <EntityType Name="UsuarioType">
+                <Key>
+                    <PropertyRef Name="ID_USUARIO" />
+                </Key>
+                <Property Name="ID_USUARIO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="USERNAME" Type="Edm.String" Nullable="false" MaxLength="30" />
+                <Property Name="APELLIDO" Type="Edm.String" Nullable="false" MaxLength="20" />
+                <Property Name="CORREO" Type="Edm.String" Nullable="false" MaxLength="70" />
+                <Property Name="ESTADO" Type="Edm.String" Nullable="false" MaxLength="20" />
+                <Property Name="FECHA_CREACION" Type="Edm.String" MaxLength="15" />
+                <Property Name="NOMBRE" Type="Edm.String" MaxLength="40" />
+                <Property Name="GERENCIA" Type="Edm.String" MaxLength="100" />
+                <Property Name="SUBGERENCIA" Type="Edm.String" MaxLength="100" />
+                <Property Name="AREA" Type="Edm.String" MaxLength="100" />
+                <Property Name="OBJIDGERENCIA" Type="Edm.String" MaxLength="100" />
+                <Property Name="OBJIDSUBGERENCIA" Type="Edm.String" MaxLength="100" />
+                <Property Name="OBJIDAREA" Type="Edm.String" MaxLength="100" />
+                <Property Name="TIPO" Type="Edm.String" MaxLength="20" />
+                <NavigationProperty Name="PortalToUsuario" Relationship="GESTOR_DOCUMENTAL.services.PortalToUsuarioType" FromRole="UsuarioDependent" ToRole="Usuario_PortalPrincipal" />
+            </EntityType>
+            <EntityType Name="Grupo_Us uariosType">
+                <Key>
+                    <PropertyRef Name="ID_GRUPO_USUARIO" />
+                </Key>
+                <Property Name="ID_GRUPO_USUARIO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_USUARIO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ESTADO" Type="Edm.String" Nullable="false" MaxLength="20" />
+                <Property Name="FECHA_CREACION" Type="Edm.String" MaxLength="15" />
+                <Property Name="NOMBRE" Type="Edm.String" MaxLength="100" />
+            </EntityType>
+            <EntityType Name="Roles_UsuariosType">
+                <Key>
+                    <PropertyRef Name="ID_ROLESXUSUARIO" />
+                </Key>
+                <Property Name="ID_ROLESXUSUARIO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_ROLES" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_USUARIO" Type="Edm.Int32" />
+                <NavigationProperty Name="rolesToUsuario" Relationship="GESTOR_DOCUMENTAL.services.rolesToUsuarioType" FromRole="Roles_UsuariosPrincipal" ToRole="UsuarioDependent" />
+            </EntityType>
+            <EntityType Name="Perfiles_UsuariosType">
+                <Key>
+                    <PropertyRef Name="ID_PERFILESXUSUARIO" />
+                </Key>
+                <Property Name="ID_PERFILESXUSUARIO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_PERFILES" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_USUARIO" Type="Edm.Int32" />
+                <NavigationProperty Name="perfilToUsuario" Relationship="GESTOR_DOCUMENTAL.services.perfilToUsuarioType" FromRole="Perfiles_UsuariosPrincipal" ToRole="UsuarioDependent" />
+            </EntityType>
+            <EntityType Name="Roles_AccionesType">
+                <Key>
+                    <PropertyRef Name="ID_ROLESXACCIONES" />
+                </Key>
+                <Property Name="ID_ROLESXACCIONES" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_ROLES" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_ACCION" Type="Edm.Int32" Nullable="false" />
+                <NavigationProperty Name="rolesAccToAcciones" Relationship="GESTOR_DOCUMENTAL.services.rolesAccToAccionesType" FromRole="Roles_AccionesPrincipal" ToRole="AccionDependent" />
+            </EntityType>
+            <EntityType Name="Nodos_PerfilesType">
+                <Key>
+                    <PropertyRef Name="ID_NODOSXPERFILES" />
+                </Key>
+                <Property Name="ID_NODOSXPERFILES" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_CATEGORIA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_PERFILES" Type="Edm.Int32" Nullable="false" />
+                <NavigationProperty Name="perfilToNodo" Relationship="GESTOR_DOCUMENTAL.services.perfilToNodoType" FromRole="Nodos_PerfilesPrincipal" ToRole="CategoriaDependent" />
+            </EntityType>
+            <EntityType Name="Tipo_UsuarioType">
+                <Key>
+                    <PropertyRef Name="ID_TIPO_USUARIO" />
+                </Key>
+                <Property Name="ID_TIPO_USUARIO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_USUARIO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ROL" Type="Edm.String" Nullable="false" MaxLength="30" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" />
+                <NavigationProperty Name="TipoUsuarioToUsuario" Relationship="GESTOR_DOCUMENTAL.services.TipoUsuarioToUsuarioType" FromRole="Tipo_UsuarioPrincipal" ToRole="UsuarioDependent" />
+            </EntityType>
+            <EntityType Name="Usuario_PortalType">
+                <Key>
+                    <PropertyRef Name="ID_USUARIO_PORTAL" />
+                </Key>
+                <Property Name="ID_USUARIO_PORTAL" Type="Edm.Int32" Nullable="false" />
+                <Property Name="USERNAME" Type="Edm.String" Nullable="false" MaxLength="30" />
+                <Property Name="ID_USUARIO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_PORTAL" Type="Edm.Int32" Nullable="false" />
+                <NavigationProperty Name="PortalToUsuario" Relationship="GESTOR_DOCUMENTAL.services.PortalToUsuarioType" FromRole="Usuario_PortalPrincipal" ToRole="UsuarioDependent" />
+                <NavigationProperty Name="PortalToCategoria" Relationship="GESTOR_DOCUMENTAL.services.PortalToCategoriaType" FromRole="Usuario_PortalPrincipal" ToRole="CategoriaDependent" />
+            </EntityType>
+            <EntityType Name="Query_CategoriaType">
+                <Key>
+                    <PropertyRef Name="ID_QUERY" />
+                </Key>
+                <Property Name="ID_QUERY" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_CATEGORIA" Type="Edm.Int32" />
+                <Property Name="ZJOIN" Type="Edm.String" MaxLength="255" />
+                <Property Name="ZFIELDNAME" Type="Edm.String" MaxLength="255" />
+                <Property Name="ZCONDICION" Type="Edm.String" MaxLength="255" />
+                <Property Name="TABNAME" Type="Edm.String" MaxLength="255" />
+                <Property Name="LARGOCAMPO" Type="Edm.String" MaxLength="150" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" />
+                <Property Name="ESTADO" Type="Edm.String" MaxLength="20" />
+            </EntityType>
+            <EntityType Name="AdministradorType">
+                <Key>
+                    <PropertyRef Name="ID_ADMINISTRADOR" />
+                </Key>
+                <Property Name="ID_ADMINISTRADOR" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_USUARIO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="USUARIO" Type="Edm.String" MaxLength="40" />
+                <Property Name="FECHA" Type="Edm.DateTime" />
+                <NavigationProperty Name="AdminToUser" Relationship="GESTOR_DOCUMENTAL.services.AdminToUserType" FromRole="AdministradorPrincipal" ToRole="UsuarioDependent" />
+            </EntityType>
+            <EntityType Name="Asignaciones_RolType">
+                <Key>
+                    <PropertyRef Name="ID_ASIGNACION_ROL" />
+                </Key>
+                <Property Name="ID_ASIGNACION_ROL" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_CARPETA" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ROL" Type="Edm.String" Nullable="false" MaxLength="30" />
+                <NavigationProperty Name="RolToAsignacion" Relationship="GESTOR_DOCUMENTAL.services.RolToAsignacionType" FromRole="Asignaciones_RolPrincipal" ToRole="CategoriaDependent" />
+            </EntityType>
+            <EntityType Name="Asignaciones_UsuarioType">
+                <Key>
+                    <PropertyRef Name="ID_ASIGNACION" />
+                </Key>
+                <Property Name="ID_ASIGNACION" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_USUARIO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_CARPETA" Type="Edm.Int32" Nullable="false" />
+                <NavigationProperty Name="UsuarioToAsignacion" Relationship="GESTOR_DOCUMENTAL.services.UsuarioToAsignacionType" FromRole="Asignaciones_UsuarioPrincipal" ToRole="AdministradorDependent" />
+                <NavigationProperty Name="CarpetaToAsignacion" Relationship="GESTOR_DOCUMENTAL.services.CarpetaToAsignacionType" FromRole="Asignaciones_UsuarioPrincipal" ToRole="CategoriaDependent" />
+            </EntityType>
+            <EntityType Name="Instancia_AprobacionType">
+                <Key>
+                    <PropertyRef Name="ID_DOCUMENTO" />
+                    <PropertyRef Name="NIVEL" />
+                </Key>
+                <Property Name="ID_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="NIVEL" Type="Edm.Int32" Nullable="false" />
+                <Property Name="LIBERADOR" Type="Edm.String" MaxLength="50" />
+                <Property Name="LIBERADOR_NOMBRE" Type="Edm.String" MaxLength="250" />
+                <Property Name="FECHA" Type="Edm.DateTime" />
+                <Property Name="HORA" Type="Edm.Time" />
+                <Property Name="ESTADO" Type="Edm.String" MaxLength="10" />
+                <Property Name="MOTIVO" Type="Edm.String" MaxLength="255" />
+                <Property Name="SIGUIENTE_LIBERADOR" Type="Edm.String" MaxLength="250" />
+                <Property Name="ID_EST_LIB" Type="Edm.Int32" />
+                <Property Name="ID_USUARIO_REEMPLAZANTE" Type="Edm.Int32" />
+            </EntityType>
+            <EntityType Name="Adm_PortalType">
+                <Key>
+                    <PropertyRef Name="ID_ADM_PORTAL" />
+                </Key>
+                <Property Name="ID_ADM_PORTAL" Type="Edm.Int32" Nullable="false" />
+                <Property Name="NOMBRE_PORTAL" Type="Edm.String" MaxLength="100" />
+                <Property Name="ID_USUARIO" Type="Edm.Int32" />
+                <Property Name="ESTADO" Type="Edm.String" MaxLength="50" />
+                <Property Name="FECHA_CREACION" Type="Edm.DateTime" />
+                <Property Name="HORA_CREACION" Type="Edm.Time" />
+                <NavigationProperty Name="AdmPortalTOUsuario" Relationship="GESTOR_DOCUMENTAL.services.AdmPortalTOUsuarioType" FromRole="Adm_PortalPrincipal" ToRole="UsuarioDependent" />
+                <NavigationProperty Name="PortalTOEstado_Proceso" Relationship="GESTOR_DOCUMENTAL.services.PortalTOEstado_ProcesoType" FromRole="Adm_PortalPrincipal" ToRole="Estado_ProcesoDependent" />
+            </EntityType>
+            <EntityType Name="ProcesoType">
+                <Key>
+                    <PropertyRef Name="ID_PROCESO" />
+                </Key>
+                <Property Name="ID_PROCESO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_ADM_PORTAL" Type="Edm.Int32" Nullable="false" />
+                <Property Name="DESCRIPCION_PROCESO" Type="Edm.String" MaxLength="255" />
+                <Property Name="ESTADO" Type="Edm.String" MaxLength="20" />
+                <Property Name="TIPO_DOCUMENTO" Type="Edm.Int32" />
+                <Property Name="ID_NODO" Type="Edm.Int32" />
+                <NavigationProperty Name="ProcesoTOPortal" Relationship="GESTOR_DOCUMENTAL.services.ProcesoTOPortalType" FromRole="ProcesoPrincipal" ToRole="Adm_PortalDependent" />
+                <NavigationProperty Name="ProcesoTOTipoDocumento" Relationship="GESTOR_DOCUMENTAL.services.ProcesoTOTipoDocumentoType" FromRole="ProcesoPrincipal" ToRole="Tipo_DocumentoDependent" />
+            </EntityType>
+            <EntityType Name="VinculacionType">
+                <Key>
+                    <PropertyRef Name="ID_VINCULACION" />
+                </Key>
+                <Property Name="ID_VINCULACION" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_TIPO_DOCUMENTO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_NODO" Type="Edm.Int32" Nullable="false" />
+                <Property Name="ID_NODO_VINCULA" Type="Edm.Int32" />
+                <Property Name="NODO_PORTAL" Type="Edm.Int32" />
+            </EntityType>
+            <EntityType Name="Estado_ProcesoType">
+                <Key>
+                    <PropertyRef Name="ESTADO" />
+                </Key>
+                <Property Name="ESTADO" Type="Edm.String" Nullable="false" MaxLength="20" />
+            </EntityType>
+            <EntityType Name="SuplenteType">
+                <Key>
+                    <PropertyRef Name="ID_SUPLENTE" />
+                </Key>
+                <Property Name="ID_SUPLENTE" Type="Edm.Int32" Nullable="false" />
+                <Property Name="USUARIO_TITULAR" Type="Edm.String" MaxLength="100" />
+                <Property Name="USUARIO_REEMPLAZO" Type="Edm.String" MaxLength="100" />
+                <Property Name="FECHA_INICIO" Type="Edm.DateTime" />
+                <Property Name="FECHA_TERMINO" Type="Edm.DateTime" />
+                <Property Name="ESTADO" Type="Edm.Int32" />
+                <Property Name="ID_USUARIO_SUPLENTE" Type="Edm.Int32" />
+                <Property Name="ID_EST_LIB" Type="Edm.Int32" />
+                <Property Name="ID_USUARIO_TITULAR" Type="Edm.Int32" />
+            </EntityType>
+            <EntityType Name="Estado_TxType">
+                <Key>
+                    <PropertyRef Name="ID_ESTADO_TX" />
+                </Key>
+                <Property Name="ID_ESTADO_TX" Type="Edm.Int32" Nullable="false" />
+                <Property Name="DESCRIPCION" Type="Edm.String" MaxLength="100" />
+            </EntityType>
+            <Association Name="DetVisToAlmType">
+                <End Type="GESTOR_DOCUMENTAL.services.Detalle_VisualizacionType" Role="Detalle_VisualizacionPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_AlmacenamientoType" Role="Tipo_AlmacenamientoDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="DetVisToTDType">
+                <End Type="GESTOR_DOCUMENTAL.services.Detalle_VisualizacionType" Role="Detalle_VisualizacionPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_DocumentoType" Role="Tipo_DocumentoDependent" Multiplicity="*"/>
+            </Association>
+            <Association Name="DetVisToDetalleType">
+                <End Type="GESTOR_DOCUMENTAL.services.Detalle_VisualizacionType" Role="Detalle_VisualizacionPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.DetalleType" Role="DetalleDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="DetVisToUsuarioType">
+                <End Type="GESTOR_DOCUMENTAL.services.Detalle_VisualizacionType" Role="Detalle_VisualizacionPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.UsuarioType" Role="UsuarioDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="perfilToNodoType">
+                <End Type="GESTOR_DOCUMENTAL.services.Nodos_PerfilesType" Role="Nodos_PerfilesPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.CategoriaType" Role="CategoriaDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="perfilToUsuarioType">
+                <End Type="GESTOR_DOCUMENTAL.services.Perfiles_UsuariosType" Role="Perfiles_UsuariosPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.UsuarioType" Role="UsuarioDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="tdDigitalToTipoDocumentoType">
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_Documento_DigitalType" Role="Tipo_Documento_DigitalPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_DocumentoType" Role="Tipo_DocumentoDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="tdFisicoToTipoDocumentoType">
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_Documento_FisicoType" Role="Tipo_Documento_FisicoPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_DocumentoType" Role="Tipo_DocumentoDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="tagTipoDocToTipoDocType">
+                <End Type="GESTOR_DOCUMENTAL.services.Tag_TdType" Role="Tag_TdPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_DocumentoType" Role="Tipo_DocumentoDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="tagPortalToPortalType">
+                <End Type="GESTOR_DOCUMENTAL.services.Tag_PortalType" Role="Tag_PortalPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.CategoriaType" Role="CategoriaDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="rolesToTipoDocumentoType">
+                <End Type="GESTOR_DOCUMENTAL.services.Roles_Tipo_DocumentoType" Role="Roles_Tipo_DocumentoPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_DocumentoType" Role="Tipo_DocumentoDependent" Multiplicity="*"/>
+            </Association>
+            <Association Name="rolesToUsuarioType">
+                <End Type="GESTOR_DOCUMENTAL.services.Roles_UsuariosType" Role="Roles_UsuariosPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.UsuarioType" Role="UsuarioDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="rolesAccToAccionesType">
+                <End Type="GESTOR_DOCUMENTAL.services.Roles_AccionesType" Role="Roles_AccionesPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.AccionType" Role="AccionDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="rolToAccionesType">
+                <End Type="GESTOR_DOCUMENTAL.services.RolesType" Role="RolesPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Roles_AccionesType" Role="Roles_AccionesDependent" Multiplicity="*"/>
+            </Association>
+            <Association Name="proveedorToDigitalType">
+                <End Type="GESTOR_DOCUMENTAL.services.Proveedores_AlmacenamientoType" Role="Proveedores_AlmacenamientoPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_Documento_DigitalType" Role="Tipo_Documento_DigitalDependent" Multiplicity="*"/>
+            </Association>
+            <Association Name="proveedorToFisicoType">
+                <End Type="GESTOR_DOCUMENTAL.services.Proveedores_AlmacenamientoType" Role="Proveedores_AlmacenamientoPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_Documento_FisicoType" Role="Tipo_Documento_FisicoDependent" Multiplicity="*"/>
+            </Association>
+            <Association Name="ListaMetadataToTDType">
+                <End Type="GESTOR_DOCUMENTAL.services.Metadata_ListaType" Role="Metadata_ListaPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_DocumentoType" Role="Tipo_DocumentoDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="TxPortalToTagType">
+                <End Type="GESTOR_DOCUMENTAL.services.Tag_PortalType" Role="Tag_PortalPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.TagType" Role="TagDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="AlertaToEstadoTxType">
+                <End Type="GESTOR_DOCUMENTAL.services.AlertasType" Role="AlertasPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Estado_TxType" Role="Estado_TxDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="ProcesoTOTipoDocumentoType">
+                <End Type="GESTOR_DOCUMENTAL.services.ProcesoType" Role="ProcesoPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_DocumentoType" Role="Tipo_DocumentoDependent" Multiplicity="*"/>
+            </Association>
+            <Association Name="PortalTOEstado_ProcesoType">
+                <End Type="GESTOR_DOCUMENTAL.services.Adm_PortalType" Role="Adm_PortalPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Estado_ProcesoType" Role="Estado_ProcesoDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="ProcesoTOPortalType">
+                <End Type="GESTOR_DOCUMENTAL.services.ProcesoType" Role="ProcesoPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Adm_PortalType" Role="Adm_PortalDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="Accion_AppTOAccionType">
+                <End Type="GESTOR_DOCUMENTAL.services.Accion_AppType" Role="Accion_AppPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.AccionType" Role="AccionDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="AdmPortalTOUsuarioType">
+                <End Type="GESTOR_DOCUMENTAL.services.Adm_PortalType" Role="Adm_PortalPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.UsuarioType" Role="UsuarioDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="ELibToTipoDocumentoType">
+                <End Type="GESTOR_DOCUMENTAL.services.Estrategia_LiberacionType" Role="Estrategia_LiberacionPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_DocumentoType" Role="Tipo_DocumentoDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="ELibToESTADOType">
+                <End Type="GESTOR_DOCUMENTAL.services.Estrategia_LiberacionType" Role="Estrategia_LiberacionPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.EstadoType" Role="EstadoDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="NivToEstLibType">
+                <End Type="GESTOR_DOCUMENTAL.services.NivelesType" Role="NivelesPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Estrategia_LiberacionType" Role="Estrategia_LiberacionDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="RolToAsignacionType">
+                <End Type="GESTOR_DOCUMENTAL.services.Asignaciones_RolType" Role="Asignaciones_RolPrincipal" Multiplicity="*"/>
+                <End Type="GESTOR_DOCUMENTAL.services.CategoriaType" Role="CategoriaDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="UsuarioToAsignacionType">
+                <End Type="GESTOR_DOCUMENTAL.services.Asignaciones_UsuarioType" Role="Asignaciones_UsuarioPrincipal" Multiplicity="*"/>
+                <End Type="GESTOR_DOCUMENTAL.services.AdministradorType" Role="AdministradorDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="CarpetaToAsignacionType">
+                <End Type="GESTOR_DOCUMENTAL.services.Asignaciones_UsuarioType" Role="Asignaciones_UsuarioPrincipal" Multiplicity="*"/>
+                <End Type="GESTOR_DOCUMENTAL.services.CategoriaType" Role="CategoriaDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="tdFisicoToEmpresaResponsableType">
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_Documento_FisicoType" Role="Tipo_Documento_FisicoPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Proveedores_AlmacenamientoType" Role="Proveedores_AlmacenamientoDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="tdDigitalToEmpresaResponsableType">
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_Documento_DigitalType" Role="Tipo_Documento_DigitalPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Proveedores_AlmacenamientoType" Role="Proveedores_AlmacenamientoDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="TipoUsuarioToUsuarioType">
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_UsuarioType" Role="Tipo_UsuarioPrincipal" Multiplicity="*"/>
+                <End Type="GESTOR_DOCUMENTAL.services.UsuarioType" Role="UsuarioDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="PortalToUsuarioType">
+                <End Type="GESTOR_DOCUMENTAL.services.Usuario_PortalType" Role="Usuario_PortalPrincipal" Multiplicity="*"/>
+                <End Type="GESTOR_DOCUMENTAL.services.UsuarioType" Role="UsuarioDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="PortalToCategoriaType">
+                <End Type="GESTOR_DOCUMENTAL.services.Usuario_PortalType" Role="Usuario_PortalPrincipal" Multiplicity="*"/>
+                <End Type="GESTOR_DOCUMENTAL.services.CategoriaType" Role="CategoriaDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="tipoCategoriaType">
+                <End Type="GESTOR_DOCUMENTAL.services.CategoriaType" Role="CategoriaPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_CategoriaType" Role="Tipo_CategoriaDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="tipoVisualizacionType">
+                <End Type="GESTOR_DOCUMENTAL.services.CategoriaType" Role="CategoriaPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_VisualizadorType" Role="Tipo_VisualizadorDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="AdminToUserType">
+                <End Type="GESTOR_DOCUMENTAL.services.AdministradorType" Role="AdministradorPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.UsuarioType" Role="UsuarioDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="VizualizadorToUserType">
+                <End Type="GESTOR_DOCUMENTAL.services.VisualizadorType" Role="VisualizadorPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.UsuarioType" Role="UsuarioDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="VisualizadorCategoriaType">
+                <End Type="GESTOR_DOCUMENTAL.services.VisualizadorType" Role="VisualizadorPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.CategoriaType" Role="CategoriaDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="TipoDocToCategoriaType">
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_DocumentoType" Role="Tipo_DocumentoPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.CategoriaType" Role="CategoriaDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="PropDocumentoToTipoDocType">
+                <End Type="GESTOR_DOCUMENTAL.services.Prop_tipo_DocType" Role="Prop_tipo_DocPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.FormatosType" Role="FormatosDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="preguntaToCategoriaType">
+                <End Type="GESTOR_DOCUMENTAL.services.PreguntaType" Role="PreguntaPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.CategoriaType" Role="CategoriaDependent" Multiplicity="1"/>
+            </Association>
+            <Association Name="DocumentoToTipoDocumentoType">
+                <End Type="GESTOR_DOCUMENTAL.services.DocumentoType" Role="DocumentoPrincipal" Multiplicity="1"/>
+                <End Type="GESTOR_DOCUMENTAL.services.Tipo_DocumentoType" Role="Tipo_DocumentoDependent" Multiplicity="1"/>
+            </Association>
+            <EntityContainer Name="services" m:IsDefaultEntityContainer="true">
+                <EntitySet Name="Recientes" EntityType="GESTOR_DOCUMENTAL.services.RecientesType" />
+                <EntitySet Name="Node_Name" EntityType="GESTOR_DOCUMENTAL.services.Node_NameType" />
+                <EntitySet Name="Busqueda_Tag" EntityType="GESTOR_DOCUMENTAL.services.Busqueda_TagType" />
+                <EntitySet Name="Busqueda_Criterios" EntityType="GESTOR_DOCUMENTAL.services.Busqueda_CriteriosType" />
+                <EntitySet Name="Backroll" EntityType="GESTOR_DOCUMENTAL.services.BackrollType" />
+                <EntitySet Name="Logs" EntityType="GESTOR_DOCUMENTAL.services.LogsType" />
+                <EntitySet Name="Origen" EntityType="GESTOR_DOCUMENTAL.services.OrigenType" />
+                <EntitySet Name="Administrador_Portal" EntityType="GESTOR_DOCUMENTAL.services.Administrador_PortalType" />
+                <EntitySet Name="Sap_Estandar" EntityType="GESTOR_DOCUMENTAL.services.Sap_EstandarType" />
+                <EntitySet Name="Metadata_Lista" EntityType="GESTOR_DOCUMENTAL.services.Metadata_ListaType" />
+                <EntitySet Name="PathSP" EntityType="GESTOR_DOCUMENTAL.services.PathSPType" />
+                <EntitySet Name="Accion_App" EntityType="GESTOR_DOCUMENTAL.services.Accion_AppType" />
+                <EntitySet Name="Accion" EntityType="GESTOR_DOCUMENTAL.services.AccionType" />
+                <EntitySet Name="Visitas" EntityType="GESTOR_DOCUMENTAL.services.VisitasType" />
+                <EntitySet Name="Cargas" EntityType="GESTOR_DOCUMENTAL.services.CargasType" />
+                <EntitySet Name="Roles_Tipo_Documento" EntityType="GESTOR_DOCUMENTAL.services.Roles_Tipo_DocumentoType" />
+                <EntitySet Name="Alertas" EntityType="GESTOR_DOCUMENTAL.services.AlertasType" />
+                <EntitySet Name="Portal_Alertas" EntityType="GESTOR_DOCUMENTAL.services.Portal_AlertasType" />
+                <EntitySet Name="Tipo_Documento_Alertas" EntityType="GESTOR_DOCUMENTAL.services.Tipo_Documento_AlertasType" />
+                <EntitySet Name="Actividad_Alertas" EntityType="GESTOR_DOCUMENTAL.services.Actividad_AlertasType" />
+                <EntitySet Name="Actividades" EntityType="GESTOR_DOCUMENTAL.services.ActividadesType" />
+                <EntitySet Name="Detalle_Visualizacion" EntityType="GESTOR_DOCUMENTAL.services.Detalle_VisualizacionType" />
+                <EntitySet Name="Tipo_Almacenamiento" EntityType="GESTOR_DOCUMENTAL.services.Tipo_AlmacenamientoType" />
+                <EntitySet Name="Favoritos" EntityType="GESTOR_DOCUMENTAL.services.FavoritosType" />
+                <EntitySet Name="Busquedas" EntityType="GESTOR_DOCUMENTAL.services.BusquedasType" />
+                <EntitySet Name="tipo_Busquedas" EntityType="GESTOR_DOCUMENTAL.services.tipo_BusquedasType" />
+                <EntitySet Name="Tag" EntityType="GESTOR_DOCUMENTAL.services.TagType" />
+                <EntitySet Name="Tag_Portal" EntityType="GESTOR_DOCUMENTAL.services.Tag_PortalType" />
+                <EntitySet Name="DocObl_Detalle" EntityType="GESTOR_DOCUMENTAL.services.DocObl_DetalleType" />
+                <EntitySet Name="Tag_Td" EntityType="GESTOR_DOCUMENTAL.services.Tag_TdType" />
+                <EntitySet Name="Doc_Obl" EntityType="GESTOR_DOCUMENTAL.services.Doc_OblType" />
+                <EntitySet Name="Versionamiento" EntityType="GESTOR_DOCUMENTAL.services.VersionamientoType" />
+                <EntitySet Name="Portales" EntityType="GESTOR_DOCUMENTAL.services.PortalesType" />
+                <EntitySet Name="Prop_tipo_Doc" EntityType="GESTOR_DOCUMENTAL.services.Prop_tipo_DocType" />
+                <EntitySet Name="Index" EntityType="GESTOR_DOCUMENTAL.services.IndexType" />
+                <EntitySet Name="Validacion" EntityType="GESTOR_DOCUMENTAL.services.ValidacionType" />
+                <EntitySet Name="Metadata" EntityType="GESTOR_DOCUMENTAL.services.MetadataType" />
+                <EntitySet Name="Metadata_Value" EntityType="GESTOR_DOCUMENTAL.services.Metadata_ValueType" />
+                <EntitySet Name="Roles" EntityType="GESTOR_DOCUMENTAL.services.RolesType" />
+                <EntitySet Name="Perfiles" EntityType="GESTOR_DOCUMENTAL.services.PerfilesType" />
+                <EntitySet Name="Estrategia_Liberacion" EntityType="GESTOR_DOCUMENTAL.services.Estrategia_LiberacionType" />
+                <EntitySet Name="Estado" EntityType="GESTOR_DOCUMENTAL.services.EstadoType" />
+                <EntitySet Name="Niveles" EntityType="GESTOR_DOCUMENTAL.services.NivelesType" />
+                <EntitySet Name="Tipo_Documento_Fisico" EntityType="GESTOR_DOCUMENTAL.services.Tipo_Documento_FisicoType" />
+                <EntitySet Name="Tipo_Documento_Digital" EntityType="GESTOR_DOCUMENTAL.services.Tipo_Documento_DigitalType" />
+                <EntitySet Name="Proveedores_Almacenamiento" EntityType="GESTOR_DOCUMENTAL.services.Proveedores_AlmacenamientoType" />
+                <EntitySet Name="Tipo_Documento" EntityType="GESTOR_DOCUMENTAL.services.Tipo_DocumentoType" />
+                <EntitySet Name="Adjunto_Pregunta" EntityType="GESTOR_DOCUMENTAL.services.Adjunto_PreguntaType" />
+                <EntitySet Name="Visualizador" EntityType="GESTOR_DOCUMENTAL.services.VisualizadorType" />
+                <EntitySet Name="Tipo_Visualizador" EntityType="GESTOR_DOCUMENTAL.services.Tipo_VisualizadorType" />
+                <EntitySet Name="Formatos" EntityType="GESTOR_DOCUMENTAL.services.FormatosType" />
+                <EntitySet Name="Pregunta" EntityType="GESTOR_DOCUMENTAL.services.PreguntaType" />
+                <EntitySet Name="Categoria" EntityType="GESTOR_DOCUMENTAL.services.CategoriaType" />
+                <EntitySet Name="Tipo_Categoria" EntityType="GESTOR_DOCUMENTAL.services.Tipo_CategoriaType" />
+                <EntitySet Name="Documento" EntityType="GESTOR_DOCUMENTAL.services.DocumentoType" />
+                <EntitySet Name="Detalle" EntityType="GESTOR_DOCUMENTAL.services.DetalleType" />
+                <EntitySet Name="Log" EntityType="GESTOR_DOCUMENTAL.services.LogType" />
+                <EntitySet Name="Nodo_Busqueda" EntityType="GESTOR_DOCUMENTAL.services.Nodo_BusquedaType" />
+                <EntitySet Name="Usuario" EntityType="GESTOR_DOCUMENTAL.services.UsuarioType" />
+                <EntitySet Name="Grupo_Us uarios" EntityType="GESTOR_DOCUMENTAL.services.Grupo_Us uariosType" />
+                <EntitySet Name="Roles_Usuarios" EntityType="GESTOR_DOCUMENTAL.services.Roles_UsuariosType" />
+                <EntitySet Name="Perfiles_Usuarios" EntityType="GESTOR_DOCUMENTAL.services.Perfiles_UsuariosType" />
+                <EntitySet Name="Roles_Acciones" EntityType="GESTOR_DOCUMENTAL.services.Roles_AccionesType" />
+                <EntitySet Name="Nodos_Perfiles" EntityType="GESTOR_DOCUMENTAL.services.Nodos_PerfilesType" />
+                <EntitySet Name="Tipo_Usuario" EntityType="GESTOR_DOCUMENTAL.services.Tipo_UsuarioType" />
+                <EntitySet Name="Usuario_Portal" EntityType="GESTOR_DOCUMENTAL.services.Usuario_PortalType" />
+                <EntitySet Name="Query_Categoria" EntityType="GESTOR_DOCUMENTAL.services.Query_CategoriaType" />
+                <EntitySet Name="Administrador" EntityType="GESTOR_DOCUMENTAL.services.AdministradorType" />
+                <EntitySet Name="Asignaciones_Rol" EntityType="GESTOR_DOCUMENTAL.services.Asignaciones_RolType" />
+                <EntitySet Name="Asignaciones_Usuario" EntityType="GESTOR_DOCUMENTAL.services.Asignaciones_UsuarioType" />
+                <EntitySet Name="Instancia_Aprobacion" EntityType="GESTOR_DOCUMENTAL.services.Instancia_AprobacionType" />
+                <EntitySet Name="Adm_Portal" EntityType="GESTOR_DOCUMENTAL.services.Adm_PortalType" />
+                <EntitySet Name="Proceso" EntityType="GESTOR_DOCUMENTAL.services.ProcesoType" />
+                <EntitySet Name="Vinculacion" EntityType="GESTOR_DOCUMENTAL.services.VinculacionType" />
+                <EntitySet Name="Estado_Proceso" EntityType="GESTOR_DOCUMENTAL.services.Estado_ProcesoType" />
+                <EntitySet Name="Suplente" EntityType="GESTOR_DOCUMENTAL.services.SuplenteType" />
+                <EntitySet Name="Estado_Tx" EntityType="GESTOR_DOCUMENTAL.services.Estado_TxType" />
+                <AssociationSet Name="DetVisToAlm" Association="GESTOR_DOCUMENTAL.services.DetVisToAlmType">
+                    <End Role="Detalle_VisualizacionPrincipal" EntitySet="Detalle_Visualizacion"/>
+                    <End Role="Tipo_AlmacenamientoDependent" EntitySet="Tipo_Almacenamiento"/>
+                </AssociationSet>
+                <AssociationSet Name="DetVisToTD" Association="GESTOR_DOCUMENTAL.services.DetVisToTDType">
+                    <End Role="Detalle_VisualizacionPrincipal" EntitySet="Detalle_Visualizacion"/>
+                    <End Role="Tipo_DocumentoDependent" EntitySet="Tipo_Documento"/>
+                </AssociationSet>
+                <AssociationSet Name="DetVisToDetalle" Association="GESTOR_DOCUMENTAL.services.DetVisToDetalleType">
+                    <End Role="Detalle_VisualizacionPrincipal" EntitySet="Detalle_Visualizacion"/>
+                    <End Role="DetalleDependent" EntitySet="Detalle"/>
+                </AssociationSet>
+                <AssociationSet Name="DetVisToUsuario" Association="GESTOR_DOCUMENTAL.services.DetVisToUsuarioType">
+                    <End Role="Detalle_VisualizacionPrincipal" EntitySet="Detalle_Visualizacion"/>
+                    <End Role="UsuarioDependent" EntitySet="Usuario"/>
+                </AssociationSet>
+                <AssociationSet Name="perfilToNodo" Association="GESTOR_DOCUMENTAL.services.perfilToNodoType">
+                    <End Role="Nodos_PerfilesPrincipal" EntitySet="Nodos_Perfiles"/>
+                    <End Role="CategoriaDependent" EntitySet="Categoria"/>
+                </AssociationSet>
+                <AssociationSet Name="perfilToUsuario" Association="GESTOR_DOCUMENTAL.services.perfilToUsuarioType">
+                    <End Role="Perfiles_UsuariosPrincipal" EntitySet="Perfiles_Usuarios"/>
+                    <End Role="UsuarioDependent" EntitySet="Usuario"/>
+                </AssociationSet>
+                <AssociationSet Name="tdDigitalToTipoDocumento" Association="GESTOR_DOCUMENTAL.services.tdDigitalToTipoDocumentoType">
+                    <End Role="Tipo_Documento_DigitalPrincipal" EntitySet="Tipo_Documento_Digital"/>
+                    <End Role="Tipo_DocumentoDependent" EntitySet="Tipo_Documento"/>
+                </AssociationSet>
+                <AssociationSet Name="tdFisicoToTipoDocumento" Association="GESTOR_DOCUMENTAL.services.tdFisicoToTipoDocumentoType">
+                    <End Role="Tipo_Documento_FisicoPrincipal" EntitySet="Tipo_Documento_Fisico"/>
+                    <End Role="Tipo_DocumentoDependent" EntitySet="Tipo_Documento"/>
+                </AssociationSet>
+                <AssociationSet Name="tagTipoDocToTipoDoc" Association="GESTOR_DOCUMENTAL.services.tagTipoDocToTipoDocType">
+                    <End Role="Tag_TdPrincipal" EntitySet="Tag_Td"/>
+                    <End Role="Tipo_DocumentoDependent" EntitySet="Tipo_Documento"/>
+                </AssociationSet>
+                <AssociationSet Name="tagPortalToPortal" Association="GESTOR_DOCUMENTAL.services.tagPortalToPortalType">
+                    <End Role="Tag_PortalPrincipal" EntitySet="Tag_Portal"/>
+                    <End Role="CategoriaDependent" EntitySet="Categoria"/>
+                </AssociationSet>
+                <AssociationSet Name="rolesToTipoDocumento" Association="GESTOR_DOCUMENTAL.services.rolesToTipoDocumentoType">
+                    <End Role="Roles_Tipo_DocumentoPrincipal" EntitySet="Roles_Tipo_Documento"/>
+                    <End Role="Tipo_DocumentoDependent" EntitySet="Tipo_Documento"/>
+                </AssociationSet>
+                <AssociationSet Name="rolesToUsuario" Association="GESTOR_DOCUMENTAL.services.rolesToUsuarioType">
+                    <End Role="Roles_UsuariosPrincipal" EntitySet="Roles_Usuarios"/>
+                    <End Role="UsuarioDependent" EntitySet="Usuario"/>
+                </AssociationSet>
+                <AssociationSet Name="rolesAccToAcciones" Association="GESTOR_DOCUMENTAL.services.rolesAccToAccionesType">
+                    <End Role="Roles_AccionesPrincipal" EntitySet="Roles_Acciones"/>
+                    <End Role="AccionDependent" EntitySet="Accion"/>
+                </AssociationSet>
+                <AssociationSet Name="rolToAcciones" Association="GESTOR_DOCUMENTAL.services.rolToAccionesType">
+                    <End Role="RolesPrincipal" EntitySet="Roles"/>
+                    <End Role="Roles_AccionesDependent" EntitySet="Roles_Acciones"/>
+                </AssociationSet>
+                <AssociationSet Name="proveedorToDigital" Association="GESTOR_DOCUMENTAL.services.proveedorToDigitalType">
+                    <End Role="Proveedores_AlmacenamientoPrincipal" EntitySet="Proveedores_Almacenamiento"/>
+                    <End Role="Tipo_Documento_DigitalDependent" EntitySet="Tipo_Documento_Digital"/>
+                </AssociationSet>
+                <AssociationSet Name="proveedorToFisico" Association="GESTOR_DOCUMENTAL.services.proveedorToFisicoType">
+                    <End Role="Proveedores_AlmacenamientoPrincipal" EntitySet="Proveedores_Almacenamiento"/>
+                    <End Role="Tipo_Documento_FisicoDependent" EntitySet="Tipo_Documento_Fisico"/>
+                </AssociationSet>
+                <AssociationSet Name="ListaMetadataToTD" Association="GESTOR_DOCUMENTAL.services.ListaMetadataToTDType">
+                    <End Role="Metadata_ListaPrincipal" EntitySet="Metadata_Lista"/>
+                    <End Role="Tipo_DocumentoDependent" EntitySet="Tipo_Documento"/>
+                </AssociationSet>
+                <AssociationSet Name="TxPortalToTag" Association="GESTOR_DOCUMENTAL.services.TxPortalToTagType">
+                    <End Role="Tag_PortalPrincipal" EntitySet="Tag_Portal"/>
+                    <End Role="TagDependent" EntitySet="Tag"/>
+                </AssociationSet>
+                <AssociationSet Name="AlertaToEstadoTx" Association="GESTOR_DOCUMENTAL.services.AlertaToEstadoTxType">
+                    <End Role="AlertasPrincipal" EntitySet="Alertas"/>
+                    <End Role="Estado_TxDependent" EntitySet="Estado_Tx"/>
+                </AssociationSet>
+                <AssociationSet Name="ProcesoTOTipoDocumento" Association="GESTOR_DOCUMENTAL.services.ProcesoTOTipoDocumentoType">
+                    <End Role="ProcesoPrincipal" EntitySet="Proceso"/>
+                    <End Role="Tipo_DocumentoDependent" EntitySet="Tipo_Documento"/>
+                </AssociationSet>
+                <AssociationSet Name="PortalTOEstado_Proceso" Association="GESTOR_DOCUMENTAL.services.PortalTOEstado_ProcesoType">
+                    <End Role="Adm_PortalPrincipal" EntitySet="Adm_Portal"/>
+                    <End Role="Estado_ProcesoDependent" EntitySet="Estado_Proceso"/>
+                </AssociationSet>
+                <AssociationSet Name="ProcesoTOPortal" Association="GESTOR_DOCUMENTAL.services.ProcesoTOPortalType">
+                    <End Role="ProcesoPrincipal" EntitySet="Proceso"/>
+                    <End Role="Adm_PortalDependent" EntitySet="Adm_Portal"/>
+                </AssociationSet>
+                <AssociationSet Name="Accion_AppTOAccion" Association="GESTOR_DOCUMENTAL.services.Accion_AppTOAccionType">
+                    <End Role="Accion_AppPrincipal" EntitySet="Accion_App"/>
+                    <End Role="AccionDependent" EntitySet="Accion"/>
+                </AssociationSet>
+                <AssociationSet Name="AdmPortalTOUsuario" Association="GESTOR_DOCUMENTAL.services.AdmPortalTOUsuarioType">
+                    <End Role="Adm_PortalPrincipal" EntitySet="Adm_Portal"/>
+                    <End Role="UsuarioDependent" EntitySet="Usuario"/>
+                </AssociationSet>
+                <AssociationSet Name="ELibToTipoDocumento" Association="GESTOR_DOCUMENTAL.services.ELibToTipoDocumentoType">
+                    <End Role="Estrategia_LiberacionPrincipal" EntitySet="Estrategia_Liberacion"/>
+                    <End Role="Tipo_DocumentoDependent" EntitySet="Tipo_Documento"/>
+                </AssociationSet>
+                <AssociationSet Name="ELibToESTADO" Association="GESTOR_DOCUMENTAL.services.ELibToESTADOType">
+                    <End Role="Estrategia_LiberacionPrincipal" EntitySet="Estrategia_Liberacion"/>
+                    <End Role="EstadoDependent" EntitySet="Estado"/>
+                </AssociationSet>
+                <AssociationSet Name="NivToEstLib" Association="GESTOR_DOCUMENTAL.services.NivToEstLibType">
+                    <End Role="NivelesPrincipal" EntitySet="Niveles"/>
+                    <End Role="Estrategia_LiberacionDependent" EntitySet="Estrategia_Liberacion"/>
+                </AssociationSet>
+                <AssociationSet Name="RolToAsignacion" Association="GESTOR_DOCUMENTAL.services.RolToAsignacionType">
+                    <End Role="Asignaciones_RolPrincipal" EntitySet="Asignaciones_Rol"/>
+                    <End Role="CategoriaDependent" EntitySet="Categoria"/>
+                </AssociationSet>
+                <AssociationSet Name="UsuarioToAsignacion" Association="GESTOR_DOCUMENTAL.services.UsuarioToAsignacionType">
+                    <End Role="Asignaciones_UsuarioPrincipal" EntitySet="Asignaciones_Usuario"/>
+                    <End Role="AdministradorDependent" EntitySet="Administrador"/>
+                </AssociationSet>
+                <AssociationSet Name="CarpetaToAsignacion" Association="GESTOR_DOCUMENTAL.services.CarpetaToAsignacionType">
+                    <End Role="Asignaciones_UsuarioPrincipal" EntitySet="Asignaciones_Usuario"/>
+                    <End Role="CategoriaDependent" EntitySet="Categoria"/>
+                </AssociationSet>
+                <AssociationSet Name="tdFisicoToEmpresaResponsable" Association="GESTOR_DOCUMENTAL.services.tdFisicoToEmpresaResponsableType">
+                    <End Role="Tipo_Documento_FisicoPrincipal" EntitySet="Tipo_Documento_Fisico"/>
+                    <End Role="Proveedores_AlmacenamientoDependent" EntitySet="Proveedores_Almacenamiento"/>
+                </AssociationSet>
+                <AssociationSet Name="tdDigitalToEmpresaResponsable" Association="GESTOR_DOCUMENTAL.services.tdDigitalToEmpresaResponsableType">
+                    <End Role="Tipo_Documento_DigitalPrincipal" EntitySet="Tipo_Documento_Digital"/>
+                    <End Role="Proveedores_AlmacenamientoDependent" EntitySet="Proveedores_Almacenamiento"/>
+                </AssociationSet>
+                <AssociationSet Name="TipoUsuarioToUsuario" Association="GESTOR_DOCUMENTAL.services.TipoUsuarioToUsuarioType">
+                    <End Role="Tipo_UsuarioPrincipal" EntitySet="Tipo_Usuario"/>
+                    <End Role="UsuarioDependent" EntitySet="Usuario"/>
+                </AssociationSet>
+                <AssociationSet Name="PortalToUsuario" Association="GESTOR_DOCUMENTAL.services.PortalToUsuarioType">
+                    <End Role="Usuario_PortalPrincipal" EntitySet="Usuario_Portal"/>
+                    <End Role="UsuarioDependent" EntitySet="Usuario"/>
+                </AssociationSet>
+                <AssociationSet Name="PortalToCategoria" Association="GESTOR_DOCUMENTAL.services.PortalToCategoriaType">
+                    <End Role="Usuario_PortalPrincipal" EntitySet="Usuario_Portal"/>
+                    <End Role="CategoriaDependent" EntitySet="Categoria"/>
+                </AssociationSet>
+                <AssociationSet Name="tipoCategoria" Association="GESTOR_DOCUMENTAL.services.tipoCategoriaType">
+                    <End Role="CategoriaPrincipal" EntitySet="Categoria"/>
+                    <End Role="Tipo_CategoriaDependent" EntitySet="Tipo_Categoria"/>
+                </AssociationSet>
+                <AssociationSet Name="tipoVisualizacion" Association="GESTOR_DOCUMENTAL.services.tipoVisualizacionType">
+                    <End Role="CategoriaPrincipal" EntitySet="Categoria"/>
+                    <End Role="Tipo_VisualizadorDependent" EntitySet="Tipo_Visualizador"/>
+                </AssociationSet>
+                <AssociationSet Name="AdminToUser" Association="GESTOR_DOCUMENTAL.services.AdminToUserType">
+                    <End Role="AdministradorPrincipal" EntitySet="Administrador"/>
+                    <End Role="UsuarioDependent" EntitySet="Usuario"/>
+                </AssociationSet>
+                <AssociationSet Name="VizualizadorToUser" Association="GESTOR_DOCUMENTAL.services.VizualizadorToUserType">
+                    <End Role="VisualizadorPrincipal" EntitySet="Visualizador"/>
+                    <End Role="UsuarioDependent" EntitySet="Usuario"/>
+                </AssociationSet>
+                <AssociationSet Name="VisualizadorCategoria" Association="GESTOR_DOCUMENTAL.services.VisualizadorCategoriaType">
+                    <End Role="VisualizadorPrincipal" EntitySet="Visualizador"/>
+                    <End Role="CategoriaDependent" EntitySet="Categoria"/>
+                </AssociationSet>
+                <AssociationSet Name="TipoDocToCategoria" Association="GESTOR_DOCUMENTAL.services.TipoDocToCategoriaType">
+                    <End Role="Tipo_DocumentoPrincipal" EntitySet="Tipo_Documento"/>
+                    <End Role="CategoriaDependent" EntitySet="Categoria"/>
+                </AssociationSet>
+                <AssociationSet Name="PropDocumentoToTipoDoc" Association="GESTOR_DOCUMENTAL.services.PropDocumentoToTipoDocType">
+                    <End Role="Prop_tipo_DocPrincipal" EntitySet="Prop_tipo_Doc"/>
+                    <End Role="FormatosDependent" EntitySet="Formatos"/>
+                </AssociationSet>
+                <AssociationSet Name="preguntaToCategoria" Association="GESTOR_DOCUMENTAL.services.preguntaToCategoriaType">
+                    <End Role="PreguntaPrincipal" EntitySet="Pregunta"/>
+                    <End Role="CategoriaDependent" EntitySet="Categoria"/>
+                </AssociationSet>
+                <AssociationSet Name="DocumentoToTipoDocumento" Association="GESTOR_DOCUMENTAL.services.DocumentoToTipoDocumentoType">
+                    <End Role="DocumentoPrincipal" EntitySet="Documento"/>
+                    <End Role="Tipo_DocumentoDependent" EntitySet="Tipo_Documento"/>
+                </AssociationSet>
+            </EntityContainer>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

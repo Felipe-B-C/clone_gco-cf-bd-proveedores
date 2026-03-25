@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+    xmlns:tnt="sap.tnt"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:l="sap.ui.layout" controllerName="com.gasco.bd.rolperfil.app.controller.Main" height="100%">
+    <f:DynamicPage headerExpanded="true" toggleHeaderOnTitleClick="true">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Gestión de Roles y Perfiles" />
+                </f:heading>
+                <f:navigationActions>
+                    <Button text="Descargar registros" tooltip="Descargar registros" icon="sap-icon://excel-attachment" type="Transparent" press="showFuncionalidadNoDisponible"/>
+                </f:navigationActions>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <MessageStrip text="Seleccione un icono para cambiar la visualización de los registros entre Roles y Perfiles." showIcon="true" showCloseButton="false"/>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <IconTabBar expandable="false">
+                <items>
+                    <IconTabFilter text="Roles" icon="sap-icon://my-view">
+                        <fb:FilterBar reset="onResetRol" showGoOnFB="false" showRestoreOnFB="true" persistencyKey="myPersKey" useToolbar="false">
+                            <fb:filterGroupItems>
+                                <fb:FilterGroupItem groupName="__$INTERNAL$" name="A" label="Rol" partOfCurrentVariant="true" visibleInFilterBar="true">
+                                    <fb:control>
+                                        <Input id="ipNombreRolSearch" liveChange="onSearchLiveRol"/>
+                                    </fb:control>
+                                </fb:FilterGroupItem>
+                                <fb:FilterGroupItem groupName="__$INTERNAL$" name="B" label="Estado" partOfCurrentVariant="true" visibleInFilterBar="true">
+                                    <fb:control>
+                                        <Select id="slEstadoRolSearch" change="onSearchLiveRol">
+                                            <core:Item key="0" text="Todos" />
+                                            <core:Item key="Activo" text="Activo"/>
+                                            <core:Item key="Inactivo" text="Inactivo"/>
+                                        </Select>
+                                    </fb:control>
+                                </fb:FilterGroupItem>
+                            </fb:filterGroupItems>
+                        </fb:FilterBar>
+                        <Table id="idRolTable" items="{path: 'oModelRoles>/',  sorter : {path : 'NOMBRE', descending : false}}" updateFinished="updateFinishedRol" growing="true" mode="None" growingThreshold="50" sticky="HeaderToolbar,ColumnHeaders">
+                            <headerToolbar>
+                                <Toolbar>
+                                    <Title id="titleRoles" text="Registros (0)" level="H2" />
+                                    <ToolbarSpacer />
+                                    <Button icon="sap-icon://role" text="Nuevo registro" tooltip="Nuevo registro" type="Emphasized" press="onAddRol"/>
+                                    <Button icon="sap-icon://refresh" text="Actualizar" tooltip="Actualizar" type="Emphasized" press="onRefreshRol"/>
+                                    <Button icon="sap-icon://action-settings" text="Configuración de columnas" tooltip="Configuración de columnas" press="onPersoButtonPressed"/>
+                                </Toolbar>
+                            </headerToolbar>
+                            <columns>
+                                <Column id="nombreRol" minScreenWidth="Tablet" demandPopin="true">
+                                    <Text text="Nombre Rol" />
+                                </Column>
+                                <Column id="descripcionRol" minScreenWidth="Tablet" demandPopin="true">
+                                    <Text text="Descripción" />
+                                </Column>
+                                <Column id="permisosRol" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                                    <Text text="Permisos Rol" />
+                                </Column>
+                                <Column id="estadoRol" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                                    <Text text="Estado" />
+                                </Column>
+                                <Column id="usuariosConRol" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                                    <Text text="Gestión Propiedades" />
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem type="Detail" detailPress="onEditRol" vAlign="Middle">
+                                    <cells>
+                                        <ObjectIdentifier text="{oModelRoles>NOMBRE}"/>
+                                        <ObjectIdentifier text="{oModelRoles>DESCRIPCION}"/>
+                                        <l:Grid vSpacing="0" hSpacing="0" content="{oModelRoles>rolToAcciones/results}">
+                                            <VBox>
+                                                <Label text="{oModelRoles>rolesAccToAcciones/NOMBRE}" design="Bold" wrapping="true"/>
+                                                <layoutData>
+                                                    <l:GridData span="XL12 L12 M12 S12"/>
+                                                </layoutData>
+                                            </VBox>
+                                        </l:Grid>
+                                        <ObjectStatus text="{oModelRoles>ESTADO}" inverted="true" state="{ path: 'oModelRoles>ESTADO', formatter: '.formatterState' }"/>
+                                        <Button class="sapUiSizeCompact" tooltip="Gestión propiedades" text="Gestión propiedades" icon="sap-icon://action-settings" type="Emphasized" press="onGestionRol"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </IconTabFilter>
+                    <IconTabFilter text="Perfiles" icon="sap-icon://personnel-view">
+                        <fb:FilterBar reset="onResetPerfil" showGoOnFB="false" showRestoreOnFB="true" persistencyKey="myPersKey" useToolbar="false">
+                            <fb:filterGroupItems>
+                                <fb:FilterGroupItem groupName="__$INTERNAL$" name="A" label="Perfil" partOfCurrentVariant="true" visibleInFilterBar="true">
+                                    <fb:control>
+                                        <Input id="ipNombrePerSearch" liveChange="onSearchLivePer"/>
+                                    </fb:control>
+                                </fb:FilterGroupItem>
+                                <fb:FilterGroupItem groupName="__$INTERNAL$" name="B" label="Estado" partOfCurrentVariant="true" visibleInFilterBar="true">
+                                    <fb:control>
+                                        <Select id="slEstadoPerSearch" change="onSearchLivePer">
+                                            <core:Item key="0" text="Todos" />
+                                            <core:Item key="Activo" text="Activo"/>
+                                            <core:Item key="Inactivo" text="Inactivo"/>
+                                        </Select>
+                                    </fb:control>
+                                </fb:FilterGroupItem>
+                            </fb:filterGroupItems>
+                        </fb:FilterBar>
+                        <Table id="idPerfilTable" items="{path: 'oModelPerfil>/',  sorter : {path : 'NOMBRE_PERFIL', descending : false}}" updateFinished="updateFinishedPer" growing="true" mode="None" growingThreshold="50" sticky="HeaderToolbar,ColumnHeaders">
+                            <headerToolbar>
+                                <Toolbar>
+                                    <Title id="titlePerfiles" text="Registros (0)" level="H2" />
+                                    <ToolbarSpacer />
+                                    <Button icon="sap-icon://role" text="Nuevo registro" tooltip="Nuevo registro" type="Emphasized" press="onAddPerfil"/>
+                                    <Button icon="sap-icon://refresh" text="Actualizar" tooltip="Actualizar" type="Emphasized" press="onRefreshPerfil"/>
+                                    <Button icon="sap-icon://action-settings" text="Configuración de columnas" tooltip="Configuración de columnas" press="onPersoButtonPressedPerfil"/>
+                                </Toolbar>
+                            </headerToolbar>
+                            <columns>
+                                <Column id="nombrePer" minScreenWidth="Tablet" demandPopin="true">
+                                    <Text text="Nombre Perfil" />
+                                </Column>
+                                <Column id="descripcionPer" minScreenWidth="Tablet" demandPopin="true">
+                                    <Text text="Descripción" />
+                                </Column>
+                                <Column id="estadoPef" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                                    <Text text="Estado" />
+                                </Column>
+                                <Column id="gestionPerfil" minScreenWidth="Tablet" demandPopin="true" hAlign="Center">
+                                    <Text text="Gestión Propiedades" />
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem type="Detail" detailPress="onEditPerfil" vAlign="Middle">
+                                    <cells>
+                                        <ObjectIdentifier text="{oModelPerfil>NOMBRE_PERFIL}"/>
+                                        <ObjectIdentifier text="{oModelPerfil>DESCRIPCION}"/>
+                                        <ObjectStatus text="{oModelPerfil>ESTADO}" inverted="true" state="{ path: 'oModelPerfil>ESTADO', formatter: '.formatterState' }"/>
+                                        <Button class="sapUiSizeCompact" tooltip="Gestión propiedades" text="Gestión propiedades" icon="sap-icon://action-settings" type="Emphasized" press="onGestionPerfil"/>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </f:content>
+    </f:DynamicPage>
+</mvc:View>

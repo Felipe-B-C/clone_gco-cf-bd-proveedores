@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<mvc:View xmlns:mvc="sap.ui.core.mvc"
+    xmlns:tnt="sap.tnt"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:l="sap.ui.layout" controllerName="com.gasco.bd.rolperfil.app.controller.CreateRol" height="100%">
+    <f:DynamicPage headerExpanded="true" toggleHeaderOnTitleClick="true" showFooter="true">
+        <f:title>
+            <f:DynamicPageTitle>
+                <f:heading>
+                    <Title text="Creación Rol" />
+                </f:heading>
+            </f:DynamicPageTitle>
+        </f:title>
+        <f:header>
+            <f:DynamicPageHeader pinnable="true">
+                <MessageStrip text="Para crear un registro de rol complete los siguientes campos:" showIcon="true" showCloseButton="false"/>
+            </f:DynamicPageHeader>
+        </f:header>
+        <f:content>
+            <VBox class="sapUiSmallMargin">
+                <l:Grid hSpacing="1" vSpacing="0.5" width="100%">
+                    <VBox>
+                        <Label text="Nombre Rol" required="true"/>
+                        <Input id="ipNombreRolCrear" width="100%" liveChange="liveChange" maxLength="100"/>
+                        <layoutData>
+                            <l:GridData span="XL6 L6 M6 S12"/>
+                        </layoutData>
+                    </VBox>
+                    <VBox>
+                        <Label text="Permisos" required="true"/>
+                        <MultiComboBox id="slAccionRolCrear" change="liveChange" width="100%" items="{ path: '/Accion'}">
+                            <items >
+                                <core:ListItem key="{ID_ACCION}" text="{NOMBRE}"/>
+                            </items>
+                        </MultiComboBox>
+                        <layoutData>
+                            <l:GridData span="XL6 L6 M6 S12"/>
+                        </layoutData>
+                    </VBox>
+                    <VBox>
+                        <Label text="Descripción" required="true"/>
+                        <Input id="ipDescripcionRolCrear" width="100%" liveChange="liveChange" maxLength="255"/>
+                        <layoutData>
+                            <l:GridData span="XL12 L12 M12 S12"/>
+                        </layoutData>
+                    </VBox>
+                    <Panel expandable="true" expanded="true" stickyHeader="true" headerText="Configuración tipo documento:">
+                        <content>
+                            <Table id="idTDRTable" sticky="ColumnHeaders,HeaderToolbar" items="{path: 'oModelCTDR>/'}" mode="MultiSelect" updateFinished="updateFinishedTDR" growing="true" growingThreshold="20" noDataText="No hay detalles para mostrar.">
+                                <headerToolbar>
+                                    <Toolbar>
+                                        <Title id="titleTDR" text="Registros (0)" level="H2" />
+                                        <ToolbarSpacer />
+                                        <Button class="sapUiSizeCompact" tooltip="Ingresar Tipo Documento" icon="sap-icon://add" type="Emphasized" press="onAddTipoDocumento" />
+                                        <Button class="sapUiSizeCompact" tooltip="Eliminar" icon="sap-icon://delete" type="Emphasized" press="onDeleteTipoDocumento" />
+                                    </Toolbar>
+                                </headerToolbar>
+                                <columns>
+                                    <Column minScreenWidth="Tablet" demandPopin="true">
+                                        <Text text="Ruta" />
+                                    </Column>
+                                    <Column minScreenWidth="Tablet" demandPopin="true">
+                                        <Text text="Tipo Documento" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem vAlign="Middle">
+                                        <cells>
+                                            <ObjectIdentifier text="{oModelCTDR>RUTA}"/>
+                                            <ObjectIdentifier text="{oModelCTDR>TIPO_DOCUMENTO}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </content>
+                        <layoutData>
+                            <l:GridData span="XL12 L12 M12 S12"/>
+                        </layoutData>
+                    </Panel>
+                    <Panel expandable="true" expanded="true" stickyHeader="true" headerText="Configuración acceso usuarios:">
+                        <content>
+                            <Table id="idAURTable" sticky="ColumnHeaders,HeaderToolbar" items="{path: 'oModelUsuarios>/'}" mode="MultiSelect" updateFinished="updateFinishedAUR" growing="true" growingThreshold="20" noDataText="No hay detalles para mostrar.">
+                                <headerToolbar>
+                                    <Toolbar>
+                                        <Title id="titleAUR" text="Registros (0)" level="H2" />
+                                        <ToolbarSpacer />
+                                        <Button class="sapUiSizeCompact" tooltip="Ingresar Acceso Usuario" icon="sap-icon://add" type="Emphasized" press="onAddAccesoUsuario" />
+                                        <Button class="sapUiSizeCompact" tooltip="Eliminar" icon="sap-icon://delete" type="Emphasized" press="onDeleteAccesoUsuario" />
+                                    </Toolbar>
+                                </headerToolbar>
+                                <columns>
+                                    <Column minScreenWidth="Tablet" demandPopin="true">
+                                        <Text text="Usuario SAP" />
+                                    </Column>
+                                    <Column minScreenWidth="Tablet" demandPopin="true">
+                                        <Text text="Nombre" />
+                                    </Column>
+                                    <Column minScreenWidth="Tablet" demandPopin="true">
+                                        <Text text="Correo" />
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem vAlign="Middle">
+                                        <cells>
+                                            <ObjectIdentifier text="{oModelUsuarios>USERNAME}"/>
+                                            <ObjectIdentifier text="{oModelUsuarios>NOMBRE} {oModelUsuarios>APELLIDO}"/>
+                                            <ObjectIdentifier text="{oModelUsuarios>CORREO}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </content>
+                        <layoutData>
+                            <l:GridData span="XL12 L12 M12 S12"/>
+                        </layoutData>
+                    </Panel>
+                </l:Grid>
+            </VBox>
+        </f:content>
+        <f:footer>
+            <OverflowToolbar>
+                <ToolbarSpacer/>
+                <Button type="Emphasized" text="Guardar" press="onSaveCreate"/>
+                <Button type="Transparent" text="Cancelar" press="onCancelCreate"/>
+            </OverflowToolbar>
+        </f:footer>
+    </f:DynamicPage>
+</mvc:View>

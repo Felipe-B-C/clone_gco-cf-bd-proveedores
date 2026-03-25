@@ -1,0 +1,42 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:l="sap.ui.layout">
+    <Dialog title="Estructura Documental de Gasco" type='Message' contentWidth="1200px" class="sapUiNoContentPadding">
+        <Toolbar>
+            <Breadcrumbs class="sapUiSmallMargin" id="rutasId" currentLocationText="Gasco" links="{oModelLinks>/}">
+                <Link bindingContexts="{oModelLinks>}" press="pressLinkBack" text="{oModelLinks>text}"/>
+            </Breadcrumbs>
+        </Toolbar>
+        <VBox class="sapUiSmallMargin">
+            <l:Grid id="gridContentId" vSpacing="2" hSpacing="2" width="100%" content="{ path: 'oModelCategoria>/', sorter:[{path:'ID_TIPO'}, {path:'TITULO'}]}">
+                <VBox class="cursorDefault">
+                    <VBox alignItems="Center" justifyContent="Center">
+                        <core:Icon src="{ path: 'oModelCategoria>ID_TIPO', formatter: '.formaterIcon'}" size="2rem" color="{ path: 'oModelCategoria>ESTADO', formatter: '.formaterEnabled'}"/>
+                        <Text textAlign="Center" text="{oModelCategoria>TITULO}" wrapping="true"/>
+                    </VBox>
+                    <layoutData>
+                        <l:GridData span="XL3 L3 M6 S12"/>
+                    </layoutData>
+                </VBox>
+            </l:Grid>
+            <l:Grid id="gridContentIdTDE" vSpacing="2" hSpacing="1" width="100%" visible="false" content="{ path: 'oModelTipoDocumento>/'}">
+                <VBox class="cursorDefault">
+                    <VBox alignItems="Center" justifyContent="Center">
+                        <core:Icon src="sap-icon://doc-attachment" size="2rem" color="black"/>
+                        <Text class="cursorDefault fontSizeSmall non-selectable iconButton" wrapping="true" textAlign="Center" text="{oModelTipoDocumento>NOMBRE}"/>
+                        <CheckBox select="selectedItemTD" selected="{oModelTipoDocumento>SELECTED}" enabled="{oModelTipoDocumento>ENABLED}"/>
+                    </VBox>
+                    <layoutData>
+                        <l:GridData span="XL3 L3 M6 S12"/>
+                    </layoutData>
+                </VBox>
+            </l:Grid>
+        </VBox>
+        <beginButton>
+            <Button text="Guardar" type="Emphasized" press="onSaveLocalTD"/>
+        </beginButton>
+        <endButton>
+            <Button text="Cerrar" press="onCloseAddTP"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>
